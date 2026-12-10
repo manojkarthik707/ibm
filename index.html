@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelLog — Security Log Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <input id="fileInput" type="file" accept=".log,.txt,.access,.out,text/plain" hidden />
+
+  <!-- Global Drag & Drop Overlay -->
+  <div id="dropOverlay" class="drop-overlay" hidden>
+    <div class="drop-overlay-box">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <strong>Drop server log file to analyze</strong>
+      <span>Supports Linux auth.log / secure and Apache / Nginx access logs</span>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <span class="brand-name">SentinelLog</span>
+          <span class="brand-env">SIEM</span>
+        </div>
+      </div>
+
+      <div class="sidebar-cta">
+        <button id="uploadTriggerBtn" class="btn btn-primary btn-full" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Upload Log File
+        </button>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Analysis</div>
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="actors" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>Threat Actors</span>
+          <span class="nav-badge" id="navActorsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="events" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          <span>Event Stream</span>
+          <span class="nav-badge" id="navEventsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="diagnostics" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Diagnostics</span>
+        </button>
+      </nav>
+
+      <div class="nav-section">
+        <div class="nav-label">Sample Datasets</div>
+        <button id="loadAuthSampleBtn" class="nav-item sample-item active" type="button">
+          <span class="file-dot dot-ssh"></span>
+          <span>sample-auth.log</span>
+        </button>
+        <button id="loadApacheSampleBtn" class="nav-item sample-item" type="button">
+          <span class="file-dot dot-http"></span>
+          <span>sample-apache.log</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="engine-status">
+          <span class="status-dot-live"></span>
+          <span>Client-side engine • 0 bytes uploaded</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="viewTitle">Security Overview</h1>
+          <div id="fileMetaPill" class="meta-pill">
+            <span id="detectedFormatBadge" class="meta-format">AUTH / SSH</span>
+            <span id="fileNameDisplay" class="mono">sample-auth.log</span>
+            <span id="fileStatsDisplay" class="meta-stats"></span>
+          </div>
+          <span id="riskPostureBadge" class="status-pill status-critical">
+            <span class="dot"></span>
+            <span>Critical Risk</span>
+          </span>
+        </div>
+
+        <div class="topbar-right">
+          <label class="select-wrap">
+            <span>Format</span>
+            <select id="formatSelect" aria-label="Log Format">
+              <option value="auto" selected>Auto-detect</option>
+              <option value="auth">Auth / SSH</option>
+              <option value="apache">Apache / Nginx</option>
+            </select>
+          </label>
+          <button id="exportCsvBtn" class="btn btn-secondary" type="button">Export CSV</button>
+          <button id="exportJsonBtn" class="btn btn-secondary" type="button">Export JSON</button>
+        </div>
+      </header>
+
+      <div id="progressBarWrap" class="progress-wrap" hidden>
+        <div class="progress-info">
+          <span id="progressLabel">Parsing log file...</span>
+          <span id="progressPct" class="mono">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <main class="content-area">
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view-pane">
+          <!-- Subtle Finding Bar -->
+          <div class="finding-bar" role="status">
+            <span class="finding-tag">SUMMARY</span>
+            <div class="finding-text" id="insightSummaryText">Loading log telemetry...</div>
+            <span class="drop-hint">Tip: drag &amp; drop any <code>.log</code> file anywhere</span>
+          </div>
+
+          <!-- 5-Column KPI Strip -->
+          <section class="kpi-grid" aria-label="Summary Metrics">
+            <article class="kpi-card">
+              <span class="kpi-label">Lines Parsed</span>
+              <strong class="kpi-value" id="kpiTotalLines">0</strong>
+              <span class="kpi-sub" id="kpiParsedSub">0 matched</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" id="kpiFailedLabel">Failed Logins</span>
+              <strong class="kpi-value text-danger" id="kpiFailedCount">0</strong>
+              <span class="kpi-sub" id="kpiFailedSub">0% of traffic</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Suspicious Probes</span>
+              <strong class="kpi-value text-warn" id="kpiSuspiciousCount">0</strong>
+              <span class="kpi-sub" id="kpiSuccessSub">0 accepted logins</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Hostile IPs</span>
+              <strong class="kpi-value" id="kpiAttackerIps">0</strong>
+              <span class="kpi-sub" id="kpiUniqueIps">of 0 unique IPs</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Peak Attack Hour</span>
+              <strong class="kpi-value" id="kpiPeakHour">--:--</strong>
+              <span class="kpi-sub" id="kpiPeakSub">0 threat events</span>
+            </article>
+          </section>
+
+          <!-- Charts Row -->
+          <section class="charts-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Hourly Activity</h2>
+                  <p class="card-sub">Click a bar in 24-Hour view to filter the event stream</p>
+                </div>
+                <div class="card-controls">
+                  <div class="segmented" role="group" aria-label="Chart mode">
+                    <button id="mode24hBtn" class="seg-btn active" type="button">24-Hour</button>
+                    <button id="modeTimelineBtn" class="seg-btn" type="button">Timeline</button>
+                  </div>
+                  <label class="check-label">
+                    <input id="showNormalToggle" type="checkbox" checked />
+                    <span>Normal traffic</span>
+                  </label>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <span><i class="dot dot-red"></i>Failed Logins</span>
+                <span><i class="dot dot-amber"></i>Suspicious</span>
+                <span><i class="dot dot-muted"></i>Normal</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="hourlyCanvas"></canvas>
+                <div id="chartTooltip" class="chart-tooltip" hidden></div>
+              </div>
+            </article>
+
+            <article class="card donut-card">
+              <div class="card-header">
+                <div>
+                  <h2>Traffic Split</h2>
+                  <p class="card-sub">Event classification share</p>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="donutCanvas"></canvas>
+              </div>
+              <div id="donutLegend" class="donut-legend"></div>
+            </article>
+          </section>
+
+          <!-- Bottom Overview Row: Top Attackers (Compact) + Top Targeted Usernames/Endpoints -->
+          <section class="two-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Top Threat Actors</h2>
+                  <p class="card-sub">Click an IP to inspect its events</p>
+                </div>
+                <button class="btn-link" data-jump="actors" type="button">View all &rarr;</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Source IP</th>
+                      <th>Severity</th>
+                      <th>Volume</th>
+                      <th class="num">Failed</th>
+                      <th class="num">Susp.</th>
+                      <th>Primary Targets</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewAttackerBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 id="targetsHeading">Top Targeted Usernames</h2>
+                  <p class="card-sub" id="targetsSub">Click a target to isolate matching events</p>
+                </div>
+                <span class="mono muted" id="targetsCountPill">0</span>
+              </div>
+              <div id="targetsBarList" class="bar-list"></div>
+              <div class="divider"></div>
+              <div class="sub-label">Event Signatures</div>
+              <div id="eventTypeList" class="sig-grid"></div>
+            </article>
+          </section>
+        </section>
+
+        <!-- VIEW 2: THREAT ACTORS -->
+        <section id="view-actors" class="view-pane" hidden>
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Hostile Source IPs</h2>
+                <p class="card-sub">All IPs associated with failed authentication or suspicious probing</p>
+              </div>
+              <div class="card-controls">
+                <input id="actorSearchInput" class="input" type="search" placeholder="Filter by IP or target..." aria-label="Filter threat actors" />
+                <span class="mono muted" id="attackerCountPill">0 IPs</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Source IP</th>
+                    <th>Severity</th>
+                    <th>Volume</th>
+                    <th class="num">Failed</th>
+                    <th class="num">Susp.</th>
+                    <th class="num">Total</th>
+                    <th>Targeted Accounts / Paths</th>
+                    <th>First Seen</th>
+                    <th>Last Seen</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="attackerTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: EVENT STREAM -->
+        <section id="view-events" class="view-pane" hidden>
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Event Stream</h2>
+                <p class="card-sub" id="eventsSummaryText">Showing matched security events</p>
+              </div>
+              <div class="card-controls">
+                <input id="searchInput" class="input" type="search" placeholder="Search IP, target, signature, or raw line..." aria-label="Search events" />
+                <select id="categoryFilter" class="input" aria-label="Filter by category">
+                  <option value="threats" selected>Threats (Failed + Suspicious)</option>
+                  <option value="failed">Failed Logins Only</option>
+                  <option value="suspicious">Suspicious Probes Only</option>
+                  <option value="success">Successful / 2xx Only</option>
+                  <option value="all">All Parsed Events</option>
+                </select>
+                <label class="check-label">
+                  <input id="showRawToggle" type="checkbox" />
+                  <span>Raw lines</span>
+                </label>
+                <button id="resetFiltersBtn" class="btn btn-ghost btn-sm" type="button" hidden>Reset</button>
+              </div>
+            </div>
+
+            <div id="activeFilterChips" class="active-filters" hidden></div>
+
+            <div class="table-wrap">
+              <table class="data-table events-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Category</th>
+                    <th>Signature</th>
+                    <th>Source IP</th>
+                    <th id="eventTargetCol">Target</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="eventsTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination">
+              <span id="pageInfo" class="muted">Page 1 of 1</span>
+              <div class="page-buttons">
+                <button id="prevPageBtn" class="btn btn-secondary btn-sm" type="button">Previous</button>
+                <button id="nextPageBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 4: DIAGNOSTICS & SUPPORTED FORMATS -->
+        <section id="view-diagnostics" class="view-pane" hidden>
+          <div class="diag-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Parser Self-Test Suite</h2>
+                  <p class="card-sub" id="selfTestSummary">Verify regex rules, format detection, and aggregation metrics</p>
+                </div>
+                <button id="runSelfTestBtn" class="btn btn-primary" type="button">Run 20 Checks</button>
+              </div>
+              <pre id="selfTestOutput" class="test-output">Click "Run 20 Checks" to execute the full parser verification suite.</pre>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Supported Log Schemas</h2>
+                  <p class="card-sub">Auto-detected from the first 80 non-empty lines</p>
+                </div>
+              </div>
+              <div class="schema-block">
+                <div class="schema-title">Linux Auth / Syslog (<code>auth.log</code>, <code>secure</code>)</div>
+                <pre class="schema-code">Dec 10 02:14:09 prod-web-01 sshd[4101]: Failed password for root from 185.220.101.47 port 44123 ssh2
+Dec 10 03:05:11 prod-web-01 sshd[4102]: Invalid user postgres from 103.149.28.11 port 51200
+2026-12-10T14:22:01Z host sshd[99]: Accepted publickey for deploy from 10.20.4.15 port 52410 ssh2</pre>
+              </div>
+              <div class="schema-block">
+                <div class="schema-title">Apache / Nginx Access Logs (Common &amp; Combined)</div>
+                <pre class="schema-code">198.51.100.77 - - [10/Dec/2026:14:15:20 +0000] "POST /wp-login.php HTTP/1.1" 401 412 "-" "python-requests"
+203.0.113.42 - - [10/Dec/2026:14:20:05 +0000] "GET /search?q=%27%20UNION%20SELECT HTTP/1.1" 404 412 "-" "sqlmap"</pre>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="parser.js"></script>
+  <script src="charts.js"></script>
+  <script src="samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

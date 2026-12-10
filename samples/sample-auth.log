@@ -1,0 +1,274 @@
+Dec 10 01:05:19 prod-web-01 sshd[4174]: Failed password for invalid user support from 91.240.118.172 port 58941 ssh2
+Dec 10 01:05:19 prod-web-01 sshd[4174]: Invalid user support from 91.240.118.172 port 58941
+Dec 10 01:19:39 prod-web-01 sshd[4175]: Failed password for invalid user jenkins from 91.240.118.172 port 58958 ssh2
+Dec 10 01:19:39 prod-web-01 sshd[4175]: Invalid user jenkins from 91.240.118.172 port 58958
+Dec 10 01:33:59 prod-web-01 sshd[4176]: Failed password for invalid user admin from 91.240.118.172 port 58975 ssh2
+Dec 10 01:33:59 prod-web-01 sshd[4176]: Invalid user admin from 91.240.118.172 port 58975
+Dec 10 01:51:59 prod-web-01 sshd[4173]: Failed password for root from 91.240.118.172 port 58924 ssh2
+Dec 10 02:03:27 prod-web-01 sshd[4177]: Failed password for invalid user support from 91.240.118.172 port 58992 ssh2
+Dec 10 02:03:27 prod-web-01 sshd[4177]: Invalid user support from 91.240.118.172 port 58992
+Dec 10 02:05:19 prod-web-01 sshd[4114]: Failed password for invalid user oracle from 185.220.101.47 port 57921 ssh2
+Dec 10 02:05:19 prod-web-01 sshd[4114]: Invalid user oracle from 185.220.101.47 port 57921
+Dec 10 02:07:11 prod-web-01 sshd[4111]: Failed password for invalid user postgres from 185.220.101.47 port 57870 ssh2
+Dec 10 02:07:11 prod-web-01 sshd[4111]: Invalid user postgres from 185.220.101.47 port 57870
+Dec 10 02:09:03 prod-web-01 sshd[4108]: error: maximum authentication attempts exceeded for root from 185.220.101.47 port 57819 ssh2 [preauth]
+Dec 10 02:09:03 prod-web-01 sshd[4108]: Failed password for root from 185.220.101.47 port 57819 ssh2
+Dec 10 02:09:03 prod-web-01 sshd[4108]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=root
+Dec 10 02:15:15 prod-web-01 sshd[4141]: Failed password for deploy from 45.155.205.91 port 58380 ssh2
+Dec 10 02:15:35 prod-web-01 sshd[4101]: Failed password for ubuntu from 185.220.101.47 port 57700 ssh2
+Dec 10 02:17:47 prod-web-01 sshd[4178]: Failed password for invalid user jenkins from 91.240.118.172 port 59009 ssh2
+Dec 10 02:17:47 prod-web-01 sshd[4178]: Invalid user jenkins from 91.240.118.172 port 59009
+Dec 10 02:19:39 prod-web-01 sshd[4115]: Failed password for invalid user postgres from 185.220.101.47 port 57938 ssh2
+Dec 10 02:19:39 prod-web-01 sshd[4115]: Invalid user postgres from 185.220.101.47 port 57938
+Dec 10 02:21:31 prod-web-01 sshd[4112]: error: maximum authentication attempts exceeded for root from 185.220.101.47 port 57887 ssh2 [preauth]
+Dec 10 02:21:31 prod-web-01 sshd[4112]: Failed password for root from 185.220.101.47 port 57887 ssh2
+Dec 10 02:21:31 prod-web-01 sshd[4112]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=root
+Dec 10 02:27:03 prod-web-01 sshd[4105]: Failed password for ubuntu from 185.220.101.47 port 57768 ssh2
+Dec 10 02:29:35 prod-web-01 sshd[4142]: Failed password for invalid user git from 45.155.205.91 port 58397 ssh2
+Dec 10 02:29:35 prod-web-01 sshd[4142]: Invalid user git from 45.155.205.91 port 58397
+Dec 10 02:29:55 prod-web-01 sshd[4102]: Failed password for invalid user oracle from 185.220.101.47 port 57717 ssh2
+Dec 10 02:29:55 prod-web-01 sshd[4102]: Invalid user oracle from 185.220.101.47 port 57717
+Dec 10 02:31:07 prod-web-01 sshd[4179]: Failed password for invalid user admin from 91.240.118.172 port 59026 ssh2
+Dec 10 02:31:07 prod-web-01 sshd[4179]: Invalid user admin from 91.240.118.172 port 59026
+Dec 10 02:33:59 prod-web-01 sshd[4116]: error: maximum authentication attempts exceeded for root from 185.220.101.47 port 57955 ssh2 [preauth]
+Dec 10 02:33:59 prod-web-01 sshd[4116]: Failed password for root from 185.220.101.47 port 57955 ssh2
+Dec 10 02:33:59 prod-web-01 sshd[4116]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=root
+Dec 10 02:39:31 prod-web-01 sshd[4109]: Failed password for ubuntu from 185.220.101.47 port 57836 ssh2
+Dec 10 02:41:23 prod-web-01 sshd[4106]: Failed password for invalid user oracle from 185.220.101.47 port 57785 ssh2
+Dec 10 02:41:23 prod-web-01 sshd[4106]: Invalid user oracle from 185.220.101.47 port 57785
+Dec 10 02:43:15 prod-web-01 sshd[4103]: Failed password for invalid user postgres from 185.220.101.47 port 57734 ssh2
+Dec 10 02:43:15 prod-web-01 sshd[4103]: Invalid user postgres from 185.220.101.47 port 57734
+Dec 10 02:43:55 prod-web-01 sshd[4143]: Failed password for invalid user www-data from 45.155.205.91 port 58414 ssh2
+Dec 10 02:43:55 prod-web-01 sshd[4143]: Invalid user www-data from 45.155.205.91 port 58414
+Dec 10 02:45:27 prod-web-01 sshd[4180]: Failed password for root from 91.240.118.172 port 59043 ssh2
+Dec 10 02:51:59 prod-web-01 sshd[4113]: Failed password for ubuntu from 185.220.101.47 port 57904 ssh2
+Dec 10 02:53:51 prod-web-01 sshd[4110]: Failed password for invalid user oracle from 185.220.101.47 port 57853 ssh2
+Dec 10 02:53:51 prod-web-01 sshd[4110]: Invalid user oracle from 185.220.101.47 port 57853
+Dec 10 02:55:43 prod-web-01 sshd[4107]: Failed password for invalid user postgres from 185.220.101.47 port 57802 ssh2
+Dec 10 02:55:43 prod-web-01 sshd[4107]: Invalid user postgres from 185.220.101.47 port 57802
+Dec 10 02:57:15 prod-web-01 sshd[4144]: Failed password for root from 45.155.205.91 port 58431 ssh2
+Dec 10 02:57:35 prod-web-01 sshd[4104]: error: maximum authentication attempts exceeded for root from 185.220.101.47 port 57751 ssh2 [preauth]
+Dec 10 02:57:35 prod-web-01 sshd[4104]: Failed password for root from 185.220.101.47 port 57751 ssh2
+Dec 10 02:57:35 prod-web-01 sshd[4104]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=root
+Dec 10 03:03:07 prod-web-01 sshd[4157]: Failed password for invalid user git from 45.155.205.91 port 58652 ssh2
+Dec 10 03:03:07 prod-web-01 sshd[4157]: Invalid user git from 45.155.205.91 port 58652
+Dec 10 03:03:27 prod-web-01 sshd[4117]: Failed password for invalid user oracle from 185.220.101.47 port 57972 ssh2
+Dec 10 03:03:27 prod-web-01 sshd[4117]: Invalid user oracle from 185.220.101.47 port 57972
+Dec 10 03:05:59 prod-web-01 sshd[4154]: Failed password for invalid user www-data from 45.155.205.91 port 58601 ssh2
+Dec 10 03:05:59 prod-web-01 sshd[4154]: Invalid user www-data from 45.155.205.91 port 58601
+Dec 10 03:07:51 prod-web-01 sshd[4151]: Failed password for root from 45.155.205.91 port 58550 ssh2
+Dec 10 03:09:23 prod-web-01 sshd[4128]: error: maximum authentication attempts exceeded for admin from 185.220.101.47 port 58159 ssh2 [preauth]
+Dec 10 03:09:23 prod-web-01 sshd[4128]: Failed password for invalid user admin from 185.220.101.47 port 58159 ssh2
+Dec 10 03:09:23 prod-web-01 sshd[4128]: Invalid user admin from 185.220.101.47 port 58159
+Dec 10 03:09:23 prod-web-01 sshd[4128]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=admin
+Dec 10 03:09:43 prod-web-01 sshd[4148]: Failed password for invalid user test from 45.155.205.91 port 58499 ssh2
+Dec 10 03:09:43 prod-web-01 sshd[4148]: Invalid user test from 45.155.205.91 port 58499
+Dec 10 03:15:55 prod-web-01 sshd[4121]: Failed password for invalid user oracle from 185.220.101.47 port 58040 ssh2
+Dec 10 03:15:55 prod-web-01 sshd[4121]: Invalid user oracle from 185.220.101.47 port 58040
+Dec 10 03:17:27 prod-web-01 sshd[4158]: Failed password for invalid user www-data from 45.155.205.91 port 58669 ssh2
+Dec 10 03:17:27 prod-web-01 sshd[4158]: Invalid user www-data from 45.155.205.91 port 58669
+Dec 10 03:17:47 prod-web-01 sshd[4118]: Failed password for invalid user postgres from 185.220.101.47 port 57989 ssh2
+Dec 10 03:17:47 prod-web-01 sshd[4118]: Invalid user postgres from 185.220.101.47 port 57989
+Dec 10 03:19:19 prod-web-01 sshd[4155]: Failed password for root from 45.155.205.91 port 58618 ssh2
+Dec 10 03:21:11 prod-web-01 sshd[4152]: Failed password for invalid user test from 45.155.205.91 port 58567 ssh2
+Dec 10 03:21:11 prod-web-01 sshd[4152]: Invalid user test from 45.155.205.91 port 58567
+Dec 10 03:27:23 prod-web-01 sshd[4125]: Failed password for invalid user oracle from 185.220.101.47 port 58108 ssh2
+Dec 10 03:27:23 prod-web-01 sshd[4125]: Invalid user oracle from 185.220.101.47 port 58108
+Dec 10 03:27:43 prod-web-01 sshd[4145]: Failed password for invalid user git from 45.155.205.91 port 58448 ssh2
+Dec 10 03:27:43 prod-web-01 sshd[4145]: Invalid user git from 45.155.205.91 port 58448
+Dec 10 03:29:15 prod-web-01 sshd[4122]: Failed password for invalid user postgres from 185.220.101.47 port 58057 ssh2
+Dec 10 03:29:15 prod-web-01 sshd[4122]: Invalid user postgres from 185.220.101.47 port 58057
+Dec 10 03:31:07 prod-web-01 sshd[4119]: Failed password for root from 185.220.101.47 port 58006 ssh2
+Dec 10 03:31:47 prod-web-01 sshd[4159]: Failed password for root from 45.155.205.91 port 58686 ssh2
+Dec 10 03:33:39 prod-web-01 sshd[4156]: Failed password for invalid user test from 45.155.205.91 port 58635 ssh2
+Dec 10 03:33:39 prod-web-01 sshd[4156]: Invalid user test from 45.155.205.91 port 58635
+Dec 10 03:39:11 prod-web-01 sshd[4149]: Failed password for invalid user git from 45.155.205.91 port 58516 ssh2
+Dec 10 03:39:11 prod-web-01 sshd[4149]: Invalid user git from 45.155.205.91 port 58516
+Dec 10 03:41:03 prod-web-01 sshd[4146]: Failed password for invalid user www-data from 45.155.205.91 port 58465 ssh2
+Dec 10 03:41:03 prod-web-01 sshd[4146]: Invalid user www-data from 45.155.205.91 port 58465
+Dec 10 03:41:43 prod-web-01 sshd[4126]: Failed password for invalid user postgres from 185.220.101.47 port 58125 ssh2
+Dec 10 03:41:43 prod-web-01 sshd[4126]: Invalid user postgres from 185.220.101.47 port 58125
+Dec 10 03:43:35 prod-web-01 sshd[4123]: Failed password for root from 185.220.101.47 port 58074 ssh2
+Dec 10 03:45:07 prod-web-01 sshd[4160]: Failed password for invalid user test from 45.155.205.91 port 58703 ssh2
+Dec 10 03:45:07 prod-web-01 sshd[4160]: Invalid user test from 45.155.205.91 port 58703
+Dec 10 03:45:27 prod-web-01 sshd[4120]: error: maximum authentication attempts exceeded for admin from 185.220.101.47 port 58023 ssh2 [preauth]
+Dec 10 03:45:27 prod-web-01 sshd[4120]: Failed password for invalid user admin from 185.220.101.47 port 58023 ssh2
+Dec 10 03:45:27 prod-web-01 sshd[4120]: Invalid user admin from 185.220.101.47 port 58023
+Dec 10 03:45:27 prod-web-01 sshd[4120]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=admin
+Dec 10 03:51:39 prod-web-01 sshd[4153]: Failed password for invalid user git from 45.155.205.91 port 58584 ssh2
+Dec 10 03:51:39 prod-web-01 sshd[4153]: Invalid user git from 45.155.205.91 port 58584
+Dec 10 03:53:31 prod-web-01 sshd[4150]: Failed password for invalid user www-data from 45.155.205.91 port 58533 ssh2
+Dec 10 03:53:31 prod-web-01 sshd[4150]: Invalid user www-data from 45.155.205.91 port 58533
+Dec 10 03:55:03 prod-web-01 sshd[4127]: Failed password for root from 185.220.101.47 port 58142 ssh2
+Dec 10 03:55:23 prod-web-01 sshd[4147]: Failed password for root from 45.155.205.91 port 58482 ssh2
+Dec 10 03:57:55 prod-web-01 sshd[4124]: error: maximum authentication attempts exceeded for admin from 185.220.101.47 port 58091 ssh2 [preauth]
+Dec 10 03:57:55 prod-web-01 sshd[4124]: Failed password for invalid user admin from 185.220.101.47 port 58091 ssh2
+Dec 10 03:57:55 prod-web-01 sshd[4124]: Invalid user admin from 185.220.101.47 port 58091
+Dec 10 03:57:55 prod-web-01 sshd[4124]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=admin
+Dec 10 04:15:35 prod-web-01 sshd[4161]: Failed password for invalid user www-data from 45.155.205.91 port 58720 ssh2
+Dec 10 04:15:35 prod-web-01 sshd[4161]: Invalid user www-data from 45.155.205.91 port 58720
+Dec 10 04:29:55 prod-web-01 sshd[4162]: Failed password for root from 45.155.205.91 port 58737 ssh2
+Dec 10 04:43:15 prod-web-01 sshd[4163]: Failed password for invalid user test from 45.155.205.91 port 58754 ssh2
+Dec 10 04:43:15 prod-web-01 sshd[4163]: Invalid user test from 45.155.205.91 port 58754
+Dec 10 04:57:35 prod-web-01 sshd[4164]: Failed password for deploy from 45.155.205.91 port 58771 ssh2
+Dec 10 06:15:15 prod-web-01 sshd[4201]: Failed password for invalid user redis from 103.149.28.11 port 59400 ssh2
+Dec 10 06:15:15 prod-web-01 sshd[4201]: Invalid user redis from 103.149.28.11 port 59400
+Dec 10 06:29:35 prod-web-01 sshd[4202]: Failed password for root from 103.149.28.11 port 59417 ssh2
+Dec 10 06:43:55 prod-web-01 sshd[4203]: Failed password for invalid user postgres from 103.149.28.11 port 59434 ssh2
+Dec 10 06:43:55 prod-web-01 sshd[4203]: Invalid user postgres from 103.149.28.11 port 59434
+Dec 10 06:57:15 prod-web-01 sshd[4204]: Failed password for invalid user mysql from 103.149.28.11 port 59451 ssh2
+Dec 10 06:57:15 prod-web-01 sshd[4204]: Invalid user mysql from 103.149.28.11 port 59451
+Dec 10 07:09:43 prod-web-01 sshd[4208]: Failed password for invalid user redis from 103.149.28.11 port 59519 ssh2
+Dec 10 07:09:43 prod-web-01 sshd[4208]: Invalid user redis from 103.149.28.11 port 59519
+Dec 10 07:27:43 prod-web-01 sshd[4205]: Failed password for root from 103.149.28.11 port 59468 ssh2
+Dec 10 07:41:03 prod-web-01 sshd[4206]: Failed password for invalid user postgres from 103.149.28.11 port 59485 ssh2
+Dec 10 07:41:03 prod-web-01 sshd[4206]: Invalid user postgres from 103.149.28.11 port 59485
+Dec 10 07:55:23 prod-web-01 sshd[4207]: Failed password for invalid user mysql from 103.149.28.11 port 59502 ssh2
+Dec 10 07:55:23 prod-web-01 sshd[4207]: Invalid user mysql from 103.149.28.11 port 59502
+Dec 10 08:09:03 prod-web-01 sshd[4228]: Failed password for invalid user ftpuser from 194.26.135.88 port 59859 ssh2
+Dec 10 08:09:03 prod-web-01 sshd[4228]: Invalid user ftpuser from 194.26.135.88 port 59859
+Dec 10 08:27:03 prod-web-01 sshd[4225]: Failed password for invalid user user from 194.26.135.88 port 59808 ssh2
+Dec 10 08:27:03 prod-web-01 sshd[4225]: Invalid user user from 194.26.135.88 port 59808
+Dec 10 08:41:23 prod-web-01 sshd[4226]: Failed password for invalid user guest from 194.26.135.88 port 59825 ssh2
+Dec 10 08:41:23 prod-web-01 sshd[4226]: Invalid user guest from 194.26.135.88 port 59825
+Dec 10 08:55:43 prod-web-01 sshd[4227]: Failed password for invalid user pi from 194.26.135.88 port 59842 ssh2
+Dec 10 08:55:43 prod-web-01 sshd[4227]: Invalid user pi from 194.26.135.88 port 59842
+Dec 10 09:12:19 prod-web-01 sshd[4249]: Accepted publickey for deploy from 10.20.4.15 port 52410 ssh2: ED25519 SHA256:x8kL9pQ2vR4
+Dec 10 09:44:19 prod-web-01 sshd[4250]: Accepted publickey for opsadmin from 10.20.4.22 port 52410 ssh2: ED25519 SHA256:x8kL9pQ2vR4
+Dec 10 10:15:55 prod-web-01 sshd[4181]: Failed password for invalid user support from 91.240.118.172 port 59060 ssh2
+Dec 10 10:15:55 prod-web-01 sshd[4181]: Invalid user support from 91.240.118.172 port 59060
+Dec 10 10:29:15 prod-web-01 sshd[4182]: Failed password for invalid user jenkins from 91.240.118.172 port 59077 ssh2
+Dec 10 10:29:15 prod-web-01 sshd[4182]: Invalid user jenkins from 91.240.118.172 port 59077
+Dec 10 10:43:35 prod-web-01 sshd[4183]: Failed password for invalid user admin from 91.240.118.172 port 59094 ssh2
+Dec 10 10:43:35 prod-web-01 sshd[4183]: Invalid user admin from 91.240.118.172 port 59094
+Dec 10 10:57:55 prod-web-01 sshd[4184]: Failed password for root from 91.240.118.172 port 59111 ssh2
+Dec 10 11:15:55 prod-web-01 sshd[4241]: Failed password for opsadmin from 192.168.1.45 port 60080 ssh2
+Dec 10 11:22:08 prod-web-01 sudo: pam_unix(sudo:auth): authentication failure; logname=alice uid=1002 euid=0 tty=/dev/pts/1 ruser=alice rhost= user=alice
+Dec 10 11:22:14 prod-web-01 sudo:    alice : 1 incorrect password attempt ; TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/bin/systemctl restart nginx
+Dec 10 11:29:15 prod-web-01 sshd[4242]: Failed password for opsadmin from 192.168.1.45 port 60097 ssh2
+Dec 10 11:43:35 prod-web-01 sshd[4243]: Failed password for opsadmin from 192.168.1.45 port 60114 ssh2
+Dec 10 11:57:55 prod-web-01 sshd[4244]: Failed password for opsadmin from 192.168.1.45 port 60131 ssh2
+Dec 10 12:07:11 prod-web-01 sshd[4231]: Failed password for invalid user pi from 194.26.135.88 port 59910 ssh2
+Dec 10 12:07:11 prod-web-01 sshd[4231]: Invalid user pi from 194.26.135.88 port 59910
+Dec 10 12:21:31 prod-web-01 sshd[4232]: Failed password for invalid user ftpuser from 194.26.135.88 port 59927 ssh2
+Dec 10 12:21:31 prod-web-01 sshd[4232]: Invalid user ftpuser from 194.26.135.88 port 59927
+Dec 10 12:39:31 prod-web-01 sshd[4229]: Failed password for invalid user user from 194.26.135.88 port 59876 ssh2
+Dec 10 12:39:31 prod-web-01 sshd[4229]: Invalid user user from 194.26.135.88 port 59876
+Dec 10 12:53:51 prod-web-01 sshd[4230]: Failed password for invalid user guest from 194.26.135.88 port 59893 ssh2
+Dec 10 12:53:51 prod-web-01 sshd[4230]: Invalid user guest from 194.26.135.88 port 59893
+Dec 10 13:05:19 prod-web-01 sshd[4251]: Accepted publickey for deploy from 10.20.4.15 port 52410 ssh2: ED25519 SHA256:x8kL9pQ2vR4
+Dec 10 14:05:39 prod-web-01 sshd[4134]: Failed password for root from 185.220.101.47 port 58261 ssh2
+Dec 10 14:05:39 prod-web-01 sshd[4194]: Failed password for invalid user jenkins from 91.240.118.172 port 59281 ssh2
+Dec 10 14:05:39 prod-web-01 sshd[4194]: Invalid user jenkins from 91.240.118.172 port 59281
+Dec 10 14:07:31 prod-web-01 sshd[4131]: Failed password for invalid user admin from 185.220.101.47 port 58210 ssh2
+Dec 10 14:07:31 prod-web-01 sshd[4131]: Invalid user admin from 185.220.101.47 port 58210
+Dec 10 14:07:31 prod-web-01 sshd[4191]: Failed password for invalid user admin from 91.240.118.172 port 59230 ssh2
+Dec 10 14:07:31 prod-web-01 sshd[4191]: Invalid user admin from 91.240.118.172 port 59230
+Dec 10 14:07:51 prod-web-01 sshd[4211]: Failed password for invalid user postgres from 103.149.28.11 port 59570 ssh2
+Dec 10 14:07:51 prod-web-01 sshd[4211]: Invalid user postgres from 103.149.28.11 port 59570
+Dec 10 14:09:03 prod-web-01 sshd[4168]: Failed password for deploy from 45.155.205.91 port 58839 ssh2
+Dec 10 14:09:23 prod-web-01 sshd[4188]: Failed password for root from 91.240.118.172 port 59179 ssh2
+Dec 10 14:19:59 prod-web-01 sshd[4135]: Failed password for invalid user admin from 185.220.101.47 port 58278 ssh2
+Dec 10 14:19:59 prod-web-01 sshd[4135]: Invalid user admin from 185.220.101.47 port 58278
+Dec 10 14:19:59 prod-web-01 sshd[4195]: Failed password for invalid user admin from 91.240.118.172 port 59298 ssh2
+Dec 10 14:19:59 prod-web-01 sshd[4195]: Invalid user admin from 91.240.118.172 port 59298
+Dec 10 14:21:11 prod-web-01 sshd[4212]: Failed password for invalid user mysql from 103.149.28.11 port 59587 ssh2
+Dec 10 14:21:11 prod-web-01 sshd[4212]: Invalid user mysql from 103.149.28.11 port 59587
+Dec 10 14:21:51 prod-web-01 sshd[4132]: error: maximum authentication attempts exceeded for ubuntu from 185.220.101.47 port 58227 ssh2 [preauth]
+Dec 10 14:21:51 prod-web-01 sshd[4132]: Failed password for ubuntu from 185.220.101.47 port 58227 ssh2
+Dec 10 14:21:51 prod-web-01 sshd[4132]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=ubuntu
+Dec 10 14:21:51 prod-web-01 sshd[4192]: Failed password for root from 91.240.118.172 port 59247 ssh2
+Dec 10 14:27:03 prod-web-01 sshd[4165]: Failed password for invalid user www-data from 45.155.205.91 port 58788 ssh2
+Dec 10 14:27:03 prod-web-01 sshd[4165]: Invalid user www-data from 45.155.205.91 port 58788
+Dec 10 14:27:23 prod-web-01 sshd[4185]: Failed password for invalid user support from 91.240.118.172 port 59128 ssh2
+Dec 10 14:27:23 prod-web-01 sshd[4185]: Invalid user support from 91.240.118.172 port 59128
+Dec 10 14:33:19 prod-web-01 sshd[4136]: error: maximum authentication attempts exceeded for ubuntu from 185.220.101.47 port 58295 ssh2 [preauth]
+Dec 10 14:33:19 prod-web-01 sshd[4136]: Failed password for ubuntu from 185.220.101.47 port 58295 ssh2
+Dec 10 14:33:19 prod-web-01 sshd[4136]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=ubuntu
+Dec 10 14:33:19 prod-web-01 sshd[4196]: Failed password for root from 91.240.118.172 port 59315 ssh2
+Dec 10 14:39:11 prod-web-01 sshd[4209]: Failed password for invalid user redis from 103.149.28.11 port 59536 ssh2
+Dec 10 14:39:11 prod-web-01 sshd[4209]: Invalid user redis from 103.149.28.11 port 59536
+Dec 10 14:39:51 prod-web-01 sshd[4129]: Failed password for invalid user postgres from 185.220.101.47 port 58176 ssh2
+Dec 10 14:39:51 prod-web-01 sshd[4129]: Invalid user postgres from 185.220.101.47 port 58176
+Dec 10 14:39:51 prod-web-01 sshd[4189]: Failed password for invalid user support from 91.240.118.172 port 59196 ssh2
+Dec 10 14:39:51 prod-web-01 sshd[4189]: Invalid user support from 91.240.118.172 port 59196
+Dec 10 14:41:23 prod-web-01 sshd[4166]: Failed password for root from 45.155.205.91 port 58805 ssh2
+Dec 10 14:41:43 prod-web-01 sshd[4186]: Failed password for invalid user jenkins from 91.240.118.172 port 59145 ssh2
+Dec 10 14:41:43 prod-web-01 sshd[4186]: Invalid user jenkins from 91.240.118.172 port 59145
+Dec 10 14:51:19 prod-web-01 sshd[4133]: Failed password for invalid user postgres from 185.220.101.47 port 58244 ssh2
+Dec 10 14:51:19 prod-web-01 sshd[4133]: Invalid user postgres from 185.220.101.47 port 58244
+Dec 10 14:51:19 prod-web-01 sshd[4193]: Failed password for invalid user support from 91.240.118.172 port 59264 ssh2
+Dec 10 14:51:19 prod-web-01 sshd[4193]: Invalid user support from 91.240.118.172 port 59264
+Dec 10 14:53:11 prod-web-01 sshd[4130]: Failed password for root from 185.220.101.47 port 58193 ssh2
+Dec 10 14:53:11 prod-web-01 sshd[4190]: Failed password for invalid user jenkins from 91.240.118.172 port 59213 ssh2
+Dec 10 14:53:11 prod-web-01 sshd[4190]: Invalid user jenkins from 91.240.118.172 port 59213
+Dec 10 14:53:31 prod-web-01 sshd[4210]: Failed password for root from 103.149.28.11 port 59553 ssh2
+Dec 10 14:55:03 prod-web-01 sshd[4187]: Failed password for invalid user admin from 91.240.118.172 port 59162 ssh2
+Dec 10 14:55:03 prod-web-01 sshd[4187]: Invalid user admin from 91.240.118.172 port 59162
+Dec 10 14:55:43 prod-web-01 sshd[4167]: Failed password for invalid user test from 45.155.205.91 port 58822 ssh2
+Dec 10 14:55:43 prod-web-01 sshd[4167]: Invalid user test from 45.155.205.91 port 58822
+Dec 10 15:03:47 prod-web-01 sshd[4197]: Failed password for invalid user jenkins from 91.240.118.172 port 59332 ssh2
+Dec 10 15:03:47 prod-web-01 sshd[4197]: Invalid user jenkins from 91.240.118.172 port 59332
+Dec 10 15:17:07 prod-web-01 sshd[4198]: Failed password for invalid user admin from 91.240.118.172 port 59349 ssh2
+Dec 10 15:17:07 prod-web-01 sshd[4198]: Invalid user admin from 91.240.118.172 port 59349
+Dec 10 15:30:19 prod-web-01 sshd[4252]: Accepted password for alice from 10.20.8.9 port 52410 ssh2: ED25519 SHA256:x8kL9pQ2vR4
+Dec 10 15:31:27 prod-web-01 sshd[4199]: Failed password for root from 91.240.118.172 port 59366 ssh2
+Dec 10 15:45:47 prod-web-01 sshd[4200]: Failed password for invalid user support from 91.240.118.172 port 59383 ssh2
+Dec 10 15:45:47 prod-web-01 sshd[4200]: Invalid user support from 91.240.118.172 port 59383
+Dec 10 16:09:23 prod-web-01 sshd[4248]: Failed password for opsadmin from 192.168.1.45 port 60199 ssh2
+Dec 10 16:27:23 prod-web-01 sshd[4245]: Failed password for opsadmin from 192.168.1.45 port 60148 ssh2
+Dec 10 16:41:43 prod-web-01 sshd[4246]: Failed password for opsadmin from 192.168.1.45 port 60165 ssh2
+Dec 10 16:55:03 prod-web-01 sshd[4247]: Failed password for opsadmin from 192.168.1.45 port 60182 ssh2
+Dec 10 17:18:19 prod-web-01 sshd[4253]: Accepted publickey for deploy from 10.20.4.15 port 52410 ssh2: ED25519 SHA256:x8kL9pQ2vR4
+Dec 10 18:05:19 prod-web-01 sshd[4234]: Failed password for invalid user ftpuser from 194.26.135.88 port 59961 ssh2
+Dec 10 18:05:19 prod-web-01 sshd[4234]: Invalid user ftpuser from 194.26.135.88 port 59961
+Dec 10 18:19:39 prod-web-01 sshd[4235]: Failed password for invalid user user from 194.26.135.88 port 59978 ssh2
+Dec 10 18:19:39 prod-web-01 sshd[4235]: Invalid user user from 194.26.135.88 port 59978
+Dec 10 18:33:59 prod-web-01 sshd[4236]: Failed password for invalid user guest from 194.26.135.88 port 59995 ssh2
+Dec 10 18:33:59 prod-web-01 sshd[4236]: Invalid user guest from 194.26.135.88 port 59995
+Dec 10 18:51:59 prod-web-01 sshd[4233]: Failed password for invalid user pi from 194.26.135.88 port 59944 ssh2
+Dec 10 18:51:59 prod-web-01 sshd[4233]: Invalid user pi from 194.26.135.88 port 59944
+Dec 10 21:03:07 prod-web-01 sshd[4217]: Failed password for invalid user mysql from 103.149.28.11 port 59672 ssh2
+Dec 10 21:03:07 prod-web-01 sshd[4217]: Invalid user mysql from 103.149.28.11 port 59672
+Dec 10 21:03:47 prod-web-01 sshd[4137]: Failed password for invalid user admin from 185.220.101.47 port 58312 ssh2
+Dec 10 21:03:47 prod-web-01 sshd[4137]: Invalid user admin from 185.220.101.47 port 58312
+Dec 10 21:05:59 prod-web-01 sshd[4214]: Failed password for invalid user redis from 103.149.28.11 port 59621 ssh2
+Dec 10 21:05:59 prod-web-01 sshd[4214]: Invalid user redis from 103.149.28.11 port 59621
+Dec 10 21:15:35 prod-web-01 sshd[4221]: Failed password for invalid user mysql from 103.149.28.11 port 59740 ssh2
+Dec 10 21:15:35 prod-web-01 sshd[4221]: Invalid user mysql from 103.149.28.11 port 59740
+Dec 10 21:17:07 prod-web-01 sshd[4138]: Failed password for ubuntu from 185.220.101.47 port 58329 ssh2
+Dec 10 21:17:27 prod-web-01 sshd[4218]: Failed password for invalid user redis from 103.149.28.11 port 59689 ssh2
+Dec 10 21:17:27 prod-web-01 sshd[4218]: Invalid user redis from 103.149.28.11 port 59689
+Dec 10 21:19:19 prod-web-01 sshd[4215]: Failed password for root from 103.149.28.11 port 59638 ssh2
+Dec 10 21:29:55 prod-web-01 sshd[4222]: Failed password for invalid user redis from 103.149.28.11 port 59757 ssh2
+Dec 10 21:29:55 prod-web-01 sshd[4222]: Invalid user redis from 103.149.28.11 port 59757
+Dec 10 21:31:27 prod-web-01 sshd[4139]: Failed password for invalid user oracle from 185.220.101.47 port 58346 ssh2
+Dec 10 21:31:27 prod-web-01 sshd[4139]: Invalid user oracle from 185.220.101.47 port 58346
+Dec 10 21:31:47 prod-web-01 sshd[4219]: Failed password for root from 103.149.28.11 port 59706 ssh2
+Dec 10 21:33:39 prod-web-01 sshd[4216]: Failed password for invalid user postgres from 103.149.28.11 port 59655 ssh2
+Dec 10 21:33:39 prod-web-01 sshd[4216]: Invalid user postgres from 103.149.28.11 port 59655
+Dec 10 21:43:15 prod-web-01 sshd[4223]: Failed password for root from 103.149.28.11 port 59774 ssh2
+Dec 10 21:45:07 prod-web-01 sshd[4220]: Failed password for invalid user postgres from 103.149.28.11 port 59723 ssh2
+Dec 10 21:45:07 prod-web-01 sshd[4220]: Invalid user postgres from 103.149.28.11 port 59723
+Dec 10 21:45:47 prod-web-01 sshd[4140]: error: maximum authentication attempts exceeded for postgres from 185.220.101.47 port 58363 ssh2 [preauth]
+Dec 10 21:45:47 prod-web-01 sshd[4140]: Failed password for invalid user postgres from 185.220.101.47 port 58363 ssh2
+Dec 10 21:45:47 prod-web-01 sshd[4140]: Invalid user postgres from 185.220.101.47 port 58363
+Dec 10 21:45:47 prod-web-01 sshd[4140]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=185.220.101.47 user=postgres
+Dec 10 21:51:39 prod-web-01 sshd[4213]: Failed password for invalid user mysql from 103.149.28.11 port 59604 ssh2
+Dec 10 21:51:39 prod-web-01 sshd[4213]: Invalid user mysql from 103.149.28.11 port 59604
+Dec 10 21:57:35 prod-web-01 sshd[4224]: Failed password for invalid user postgres from 103.149.28.11 port 59791 ssh2
+Dec 10 21:57:35 prod-web-01 sshd[4224]: Invalid user postgres from 103.149.28.11 port 59791
+Dec 10 22:07:11 prod-web-01 sshd[4171]: Failed password for invalid user www-data from 45.155.205.91 port 58890 ssh2
+Dec 10 22:07:11 prod-web-01 sshd[4171]: Invalid user www-data from 45.155.205.91 port 58890
+Dec 10 22:21:31 prod-web-01 sshd[4172]: Failed password for root from 45.155.205.91 port 58907 ssh2
+Dec 10 22:39:31 prod-web-01 sshd[4169]: Failed password for deploy from 45.155.205.91 port 58856 ssh2
+Dec 10 22:53:51 prod-web-01 sshd[4170]: Failed password for invalid user git from 45.155.205.91 port 58873 ssh2
+Dec 10 22:53:51 prod-web-01 sshd[4170]: Invalid user git from 45.155.205.91 port 58873
+Dec 10 23:03:27 prod-web-01 sshd[4237]: Failed password for invalid user ftpuser from 194.26.135.88 port 60012 ssh2
+Dec 10 23:03:27 prod-web-01 sshd[4237]: Invalid user ftpuser from 194.26.135.88 port 60012
+Dec 10 23:17:47 prod-web-01 sshd[4238]: Failed password for invalid user user from 194.26.135.88 port 60029 ssh2
+Dec 10 23:17:47 prod-web-01 sshd[4238]: Invalid user user from 194.26.135.88 port 60029
+Dec 10 23:31:07 prod-web-01 sshd[4239]: Failed password for invalid user guest from 194.26.135.88 port 60046 ssh2
+Dec 10 23:31:07 prod-web-01 sshd[4239]: Invalid user guest from 194.26.135.88 port 60046
+Dec 10 23:45:27 prod-web-01 sshd[4240]: Failed password for invalid user pi from 194.26.135.88 port 60063 ssh2
+Dec 10 23:45:27 prod-web-01 sshd[4240]: Invalid user pi from 194.26.135.88 port 60063

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Security Log Analyzer — Unit Tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b1120; color: #f1f5f9; padding: 24px; }
+    .pass { color: #4ade80; }
+    .fail { color: #f87171; font-weight: bold; }
+    pre { background: #111827; padding: 14px; border-radius: 8px; border: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <h1>Security Log Analyzer — Parser Test Suite</h1>
+  <div id="summary">Running tests...</div>
+  <pre id="results"></pre>
+
+  <script src="../parser.js"></script>
+  <script src="../samples.js"></script>
+  <script>
+    (async function () {
+      const { detectLogFormat, parseAuthLine, parseApacheLine, analyzeLogAsync } = window.SecurityLogParser;
+      const results = [];
+      let passed = 0;
+      let failed = 0;
+
+      function assert(condition, name) {
+        if (condition) {
+          passed++;
+          results.push(`PASS: ${name}`);
+        } else {
+          failed++;
+          results.push(`FAIL: ${name}`);
+        }
+      }
+
+      // 1. Format detection
+      assert(detectLogFormat(window.SAMPLE_LOGS.auth) === 'auth', 'Detects auth.log format');
+      assert(detectLogFormat(window.SAMPLE_LOGS.apache) === 'apache', 'Detects Apache access log format');
+      assert(detectLogFormat('random non log line') === 'unknown', 'Returns unknown for unrecognized lines');
+
+      // 2. Auth line parsing
+      const f1 = parseAuthLine('Dec 10 02:14:09 prod-web-01 sshd[4101]: Failed password for root from 185.220.101.47 port 44123 ssh2');
+      assert(f1 && f1.category === 'failed' && f1.ip === '185.220.101.47' && f1.target === 'root' && f1.ts.hour === 2, 'Parses SSH Failed password');
+
+      const f2 = parseAuthLine('Dec 10 03:05:11 prod-web-01 sshd[4102]: Invalid user postgres from 103.149.28.11 port 51200');
+      assert(f2 && f2.category === 'suspicious' && f2.ip === '103.149.28.11' && f2.target === 'postgres', 'Parses SSH Invalid user');
+
+      const f3 = parseAuthLine('2026-12-10T14:22:01Z host sshd[99]: Accepted publickey for deploy from 10.20.4.15 port 52410 ssh2');
+      assert(f3 && f3.category === 'success' && f3.ip === '10.20.4.15' && f3.ts.hour === 14, 'Parses ISO-8601 Accepted publickey');
+
+      const f4 = parseAuthLine('Dec 10 11:22:14 prod-web-01 sudo: alice : 1 incorrect password attempt ; TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/bin/ls');
+      assert(f4 && f4.category === 'failed' && f4.target === 'alice', 'Parses singular sudo incorrect password attempt');
+
+      // 3. Apache line parsing
+      const a1 = parseApacheLine('198.51.100.77 - - [10/Dec/2026:14:15:20 +0000] "POST /wp-login.php HTTP/1.1" 401 412 "-" "python-requests/2.31.0"');
+      assert(a1 && a1.category === 'failed' && a1.ip === '198.51.100.77' && a1.status === 401 && a1.ts.hour === 14, 'Parses Apache 401 login failure');
+
+      const a2 = parseApacheLine('203.0.113.42 - - [10/Dec/2026:14:20:05 +0000] "GET /search?q=%27%20UNION%20SELECT%201,2,3-- HTTP/1.1" 404 412 "-" "sqlmap/1.7.11"');
+      assert(a2 && a2.category === 'suspicious' && a2.eventType === 'Exploit / Injection Probe', 'Detects URL-encoded SQLi probe');
+
+      const a3 = parseApacheLine('10.0.1.14 - - [10/Dec/2026:10:00:00 +0000] "GET /api/health HTTP/1.1" 200 1840 "-" "Mozilla/5.0"');
+      assert(a3 && a3.category === 'success' && a3.status === 200, 'Parses normal 200 response');
+
+      // 4. Full sample log analysis
+      const authRes = await analyzeLogAsync(window.SAMPLE_LOGS.auth, { format: 'auto' });
+      assert(authRes.format === 'auth', 'Sample auth analyzed as auth');
+      assert(authRes.totalLines === 274 && authRes.parsedLines === 274, `All 274 auth lines parsed (got ${authRes.parsedLines})`);
+      assert(authRes.failedLogins > 150, `Auth failed logins counted (${authRes.failedLogins})`);
+      assert(authRes.successfulEvents === 5, `Auth successful logins = 5 (got ${authRes.successfulEvents})`);
+      assert(authRes.attackerIps[0].ip === '185.220.101.47', `Top auth attacker IP is 185.220.101.47 (got ${authRes.attackerIps[0]?.ip})`);
+
+      const apacheRes = await analyzeLogAsync(window.SAMPLE_LOGS.apache, { format: 'auto' });
+      assert(apacheRes.format === 'apache', 'Sample apache analyzed as apache');
+      assert(apacheRes.totalLines === 212 && apacheRes.parsedLines === 212, `All 212 apache lines parsed (got ${apacheRes.parsedLines})`);
+      assert(apacheRes.failedLogins === 56, `Apache 401/403 failed auth hits = 56 (got ${apacheRes.failedLogins})`);
+      assert(apacheRes.suspiciousEvents === 44, `Apache suspicious probes = 44 (got ${apacheRes.suspiciousEvents})`);
+      assert(apacheRes.peakHour && apacheRes.peakHour.hour === 14, `Apache peak attack hour is 14:00 (got ${apacheRes.peakHour?.label})`);
+
+      const summaryEl = document.getElementById('summary');
+      summaryEl.innerHTML = `<strong class="${failed === 0 ? 'pass' : 'fail'}">${passed} passed, ${failed} failed</strong>`;
+      summaryEl.dataset.passed = passed;
+      summaryEl.dataset.failed = failed;
+      document.getElementById('results').textContent = results.join('\n');
+    })();
+  </script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 
   const { analyzeLogAsync, detectLogFormat, parseAuthLine, parseApacheLine } = window.SecurityLogParser;
   const { HourlyChart, ThreatDonutChart } = window.SecurityLogCharts;
+  const Auth = window.SentinelAuth;
 
   const PAGE_SIZE = 50;
 
@@ -34,6 +35,26 @@
   };
 
   const els = {
+    authGate: document.getElementById('authGate'),
+    workspace: document.getElementById('workspace'),
+    tabSignIn: document.getElementById('tabSignIn'),
+    tabRegister: document.getElementById('tabRegister'),
+    authErrorBanner: document.getElementById('authErrorBanner'),
+    loginForm: document.getElementById('loginForm'),
+    loginUsername: document.getElementById('loginUsername'),
+    loginPassword: document.getElementById('loginPassword'),
+    toggleLoginPassBtn: document.getElementById('toggleLoginPassBtn'),
+    rememberCheck: document.getElementById('rememberCheck'),
+    fillAdminBtn: document.getElementById('fillAdminBtn'),
+    fillAnalystBtn: document.getElementById('fillAnalystBtn'),
+    registerForm: document.getElementById('registerForm'),
+    regUsername: document.getElementById('regUsername'),
+    regRole: document.getElementById('regRole'),
+    regPassword: document.getElementById('regPassword'),
+    sessionUserName: document.getElementById('sessionUserName'),
+    sessionUserRole: document.getElementById('sessionUserRole'),
+    logoutBtn: document.getElementById('logoutBtn'),
+
     fileInput: document.getElementById('fileInput'),
     uploadTriggerBtn: document.getElementById('uploadTriggerBtn'),
     dropOverlay: document.getElementById('dropOverlay'),
@@ -681,21 +702,25 @@
   els.uploadTriggerBtn.addEventListener('click', () => els.fileInput.click());
   els.fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
 
-  // Global drag & drop
+  // Global drag & drop (active only when authenticated)
   let dragDepth = 0;
   window.addEventListener('dragenter', (e) => {
+    if (els.workspace.hidden) return;
     e.preventDefault();
     dragDepth++;
     els.dropOverlay.hidden = false;
   });
   window.addEventListener('dragover', (e) => {
+    if (els.workspace.hidden) return;
     e.preventDefault();
   });
   window.addEventListener('dragleave', () => {
+    if (els.workspace.hidden) return;
     dragDepth = Math.max(0, dragDepth - 1);
     if (dragDepth === 0) els.dropOverlay.hidden = true;
   });
   window.addEventListener('drop', (e) => {
+    if (els.workspace.hidden) return;
     e.preventDefault();
     dragDepth = 0;
     els.dropOverlay.hidden = true;
@@ -839,11 +864,111 @@
 
   els.runSelfTestBtn.addEventListener('click', runSelfTests);
 
-  // Boot directly into sample dataset (or ?preset=apache) for instant live telemetry
-  const urlParams = new URLSearchParams(window.location.search);
-  const preset = urlParams.get('preset');
-  const initialKey = (preset && window.SAMPLE_LOGS && window.SAMPLE_LOGS[preset]) ? preset : 'auth';
-  if (window.SAMPLE_LOGS && window.SAMPLE_LOGS[initialKey]) {
-    processLogText(window.SAMPLE_LOGS[initialKey], `sample-${initialKey}.log`, 'auto');
+  // Authentication Gate Logic
+  function showAuthError(msg) {
+    if (!msg) {
+      els.authErrorBanner.hidden = true;
+      els.authErrorBanner.textContent = '';
+    } else {
+      els.authErrorBanner.hidden = false;
+      els.authErrorBanner.textContent = msg;
+    }
+  }
+
+  function setAuthTab(mode) {
+    showAuthError('');
+    const isSignIn = mode === 'signin';
+    els.tabSignIn.classList.toggle('active', isSignIn);
+    els.tabSignIn.setAttribute('aria-selected', String(isSignIn));
+    els.tabRegister.classList.toggle('active', !isSignIn);
+    els.tabRegister.setAttribute('aria-selected', String(!isSignIn));
+    els.loginForm.hidden = !isSignIn;
+    els.registerForm.hidden = isSignIn;
+  }
+
+  function enterWorkspace(session) {
+    els.authGate.hidden = true;
+    els.workspace.hidden = false;
+    els.sessionUserName.textContent = session.username;
+    els.sessionUserRole.textContent = session.role || 'Security Analyst';
+
+    if (!state.analysis) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const preset = urlParams.get('preset');
+      const initialKey = (preset && window.SAMPLE_LOGS && window.SAMPLE_LOGS[preset]) ? preset : 'auth';
+      if (window.SAMPLE_LOGS && window.SAMPLE_LOGS[initialKey]) {
+        processLogText(window.SAMPLE_LOGS[initialKey], `sample-${initialKey}.log`, 'auto');
+      }
+    } else {
+      requestAnimationFrame(() => {
+        updateChart();
+        donutChart.render();
+      });
+    }
+  }
+
+  function lockWorkspace() {
+    Auth.logout();
+    state.analysis = null;
+    els.workspace.hidden = true;
+    els.authGate.hidden = false;
+    els.loginPassword.value = '';
+    showAuthError('');
+    setAuthTab('signin');
+    els.loginUsername.focus();
+  }
+
+  els.tabSignIn.addEventListener('click', () => setAuthTab('signin'));
+  els.tabRegister.addEventListener('click', () => setAuthTab('register'));
+
+  els.toggleLoginPassBtn.addEventListener('click', () => {
+    const isHidden = els.loginPassword.type === 'password';
+    els.loginPassword.type = isHidden ? 'text' : 'password';
+    els.toggleLoginPassBtn.textContent = isHidden ? 'Hide' : 'Show';
+  });
+
+  els.fillAdminBtn.addEventListener('click', () => {
+    els.loginUsername.value = 'admin';
+    els.loginPassword.value = 'Admin@123';
+    showAuthError('');
+  });
+
+  els.fillAnalystBtn.addEventListener('click', () => {
+    els.loginUsername.value = 'analyst';
+    els.loginPassword.value = 'Analyst@123';
+    showAuthError('');
+  });
+
+  els.loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const res = Auth.login(els.loginUsername.value, els.loginPassword.value, els.rememberCheck.checked);
+    if (!res.ok) {
+      showAuthError(res.error);
+      return;
+    }
+    showAuthError('');
+    enterWorkspace(res.session);
+  });
+
+  els.registerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const res = Auth.register(els.regUsername.value, els.regPassword.value, els.regRole.value);
+    if (!res.ok) {
+      showAuthError(res.error);
+      return;
+    }
+    showAuthError('');
+    enterWorkspace(res.session);
+  });
+
+  els.logoutBtn.addEventListener('click', lockWorkspace);
+
+  // Enforce authentication gate on boot
+  const existingSession = Auth.getSession();
+  if (existingSession) {
+    enterWorkspace(existingSession);
+  } else {
+    els.authGate.hidden = false;
+    els.workspace.hidden = true;
   }
 })();

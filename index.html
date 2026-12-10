@@ -22,7 +22,91 @@
     </div>
   </div>
 
-  <div class="workspace">
+  <!-- Authentication Gate (Login / Register) -->
+  <section id="authGate" class="auth-gate" aria-label="Analyst Sign In">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="auth-title">Sign in to SentinelLog</div>
+          <div class="auth-subtitle">Security Log Analyzer • Authorized Personnel Only</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+        <button id="tabSignIn" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign In</button>
+        <button id="tabRegister" class="auth-tab" type="button" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="authErrorBanner" class="auth-error" role="alert" hidden></div>
+
+      <!-- Sign In Form -->
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label class="field">
+          <span>Username</span>
+          <input id="loginUsername" class="input field-input" type="text" placeholder="admin or analyst" autocomplete="username" required />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <div class="password-wrap">
+            <input id="loginPassword" class="input field-input" type="password" placeholder="Enter password" autocomplete="current-password" required />
+            <button id="toggleLoginPassBtn" class="pass-toggle" type="button" aria-label="Show password">Show</button>
+          </div>
+        </label>
+
+        <div class="auth-row">
+          <label class="check-label">
+            <input id="rememberCheck" type="checkbox" />
+            <span>Keep me signed in</span>
+          </label>
+        </div>
+
+        <button id="loginSubmitBtn" class="btn btn-primary btn-full auth-submit" type="submit">Sign In to Console</button>
+
+        <div class="demo-creds">
+          <div class="demo-creds-head">
+            <span>Demo Analyst Credentials</span>
+            <div class="demo-quick-btns">
+              <button id="fillAdminBtn" class="btn-link" type="button">Use admin</button>
+              <span class="muted">•</span>
+              <button id="fillAnalystBtn" class="btn-link" type="button">Use analyst</button>
+            </div>
+          </div>
+          <div class="demo-creds-list">
+            <div><code>admin</code> / <code>Admin@123</code> <span class="muted">(Lead SOC Analyst)</span></div>
+            <div><code>analyst</code> / <code>Analyst@123</code> <span class="muted">(Security Analyst)</span></div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" hidden>
+        <label class="field">
+          <span>New Username</span>
+          <input id="regUsername" class="input field-input" type="text" placeholder="e.g. jdoe" autocomplete="username" required />
+        </label>
+
+        <label class="field">
+          <span>Role Title</span>
+          <input id="regRole" class="input field-input" type="text" value="Security Analyst" placeholder="Security Analyst" />
+        </label>
+
+        <label class="field">
+          <span>Password (min 6 characters)</span>
+          <input id="regPassword" class="input field-input" type="password" placeholder="Create strong password" autocomplete="new-password" required />
+        </label>
+
+        <button class="btn btn-primary btn-full auth-submit" type="submit">Create Account &amp; Sign In</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="workspace" class="workspace" hidden>
     <!-- Left Navigation Sidebar -->
     <aside class="sidebar" aria-label="Workspace Navigation">
       <div class="sidebar-header">
@@ -83,6 +167,13 @@
       </div>
 
       <div class="sidebar-footer">
+        <div class="session-box">
+          <div class="session-meta">
+            <div id="sessionUserName" class="session-user">admin</div>
+            <div id="sessionUserRole" class="session-role">Lead SOC Analyst</div>
+          </div>
+          <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">Sign out</button>
+        </div>
         <div class="engine-status">
           <span class="status-dot-live"></span>
           <span>Client-side engine • 0 bytes uploaded</span>
@@ -383,6 +474,7 @@ Dec 10 03:05:11 prod-web-01 sshd[4102]: Invalid user postgres from 103.149.28.11
     </div>
   </div>
 
+  <script src="auth.js"></script>
   <script src="parser.js"></script>
   <script src="charts.js"></script>
   <script src="samples.js"></script>

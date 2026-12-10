@@ -15,6 +15,7 @@
   <div id="summary">Running tests...</div>
   <pre id="results"></pre>
 
+  <script src="../auth.js"></script>
   <script src="../parser.js"></script>
   <script src="../samples.js"></script>
   <script>
@@ -76,6 +77,20 @@
       assert(apacheRes.failedLogins === 56, `Apache 401/403 failed auth hits = 56 (got ${apacheRes.failedLogins})`);
       assert(apacheRes.suspiciousEvents === 44, `Apache suspicious probes = 44 (got ${apacheRes.suspiciousEvents})`);
       assert(apacheRes.peakHour && apacheRes.peakHour.hour === 14, `Apache peak attack hour is 14:00 (got ${apacheRes.peakHour?.label})`);
+
+      // 5. Authentication & session tests
+      const Auth = window.SentinelAuth;
+      Auth.logout();
+      localStorage.removeItem('sentinellog_lockout_v1');
+      assert(Auth.getSession() === null, 'Starts logged out when no session exists');
+      const badLogin = Auth.login('admin', 'wrongpass', false);
+      assert(!badLogin.ok, 'Rejects invalid password');
+      const goodLogin = Auth.login('admin', 'Admin@123', false);
+      assert(goodLogin.ok && goodLogin.session.username === 'admin', 'Accepts valid admin credentials');
+      assert(Auth.getSession() && Auth.getSession().username === 'admin', 'Persists active session');
+      Auth.logout();
+      assert(Auth.getSession() === null, 'Clears session on logout');
+      localStorage.removeItem('sentinellog_lockout_v1');
 
       const summaryEl = document.getElementById('summary');
       summaryEl.innerHTML = `<strong class="${failed === 0 ? 'pass' : 'fail'}">${passed} passed, ${failed} failed</strong>`;

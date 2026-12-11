@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SentinelLog — Security Log Analyzer</title>
+  <title>SENTINEX — AI-Powered SOC &amp; Security Log Analyzer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sentinex-mark.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -25,16 +26,9 @@
   <!-- Authentication Gate (Login / Register) -->
   <section id="authGate" class="auth-gate" aria-label="Analyst Sign In">
     <div class="auth-card">
-      <div class="auth-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-        </div>
-        <div>
-          <div class="auth-title">Sign in to SentinelLog</div>
-          <div class="auth-subtitle">Security Log Analyzer • Authorized Personnel Only</div>
-        </div>
+      <div class="auth-logo-wrap">
+        <img src="assets/sentinex-logo.svg" alt="SENTINEX — Detect • Analyze • Respond" class="auth-logo-img" />
+        <div class="auth-subtitle">AI-Powered SOC Automation • Authorized Personnel Only</div>
       </div>
 
       <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
@@ -111,13 +105,14 @@
     <aside class="sidebar" aria-label="Workspace Navigation">
       <div class="sidebar-header">
         <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
+          <img src="assets/sentinex-mark.svg" alt="" class="brand-svg-mark" aria-hidden="true" />
+          <div class="brand-wordmark">
+            <div class="brand-name-row">
+              <span class="brand-name">SENTINE<span class="brand-x">X</span></span>
+              <span class="brand-env">SOC</span>
+            </div>
+            <div class="brand-tagline">DETECT • ANALYZE • RESPOND</div>
           </div>
-          <span class="brand-name">SentinelLog</span>
-          <span class="brand-env">SIEM</span>
         </div>
       </div>
 
@@ -133,10 +128,19 @@
       </div>
 
       <nav class="nav-section">
-        <div class="nav-label">Analysis</div>
+        <div class="nav-label">SOC Operations</div>
         <button class="nav-item active" data-view="overview" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
           <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="collector" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Log Collector</span>
+        </button>
+        <button class="nav-item" data-view="analysis" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+          <span>Threat Analysis</span>
+          <span class="nav-badge" id="navAlertsCount">0</span>
         </button>
         <button class="nav-item" data-view="actors" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
@@ -147,6 +151,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
           <span>Event Stream</span>
           <span class="nav-badge" id="navEventsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="reports" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Incident Reports</span>
         </button>
         <button class="nav-item" data-view="diagnostics" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
@@ -226,9 +234,10 @@
         <section id="view-overview" class="view-pane">
           <!-- Subtle Finding Bar -->
           <div class="finding-bar" role="status">
-            <span class="finding-tag">SUMMARY</span>
+            <span class="finding-tag">AI SOC SUMMARY</span>
             <div class="finding-text" id="insightSummaryText">Loading log telemetry...</div>
-            <span class="drop-hint">Tip: drag &amp; drop any <code>.log</code> file anywhere</span>
+            <button class="btn btn-secondary btn-sm" data-jump="analysis" type="button">Threat Analysis</button>
+            <button class="btn btn-primary btn-sm" data-jump="reports" type="button">Incident Report</button>
           </div>
 
           <!-- 5-Column KPI Strip -->
@@ -435,6 +444,138 @@
           </article>
         </section>
 
+        <!-- VIEW: LOG COLLECTOR -->
+        <section id="view-collector" class="view-pane" hidden>
+          <div class="diag-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Multi-Source Log Ingestion</h2>
+                  <p class="card-sub">Collect logs by appending files, pasting raw lines, or streaming live telemetry</p>
+                </div>
+                <div class="card-controls">
+                  <button id="toggleLiveStreamBtn" class="btn btn-secondary btn-sm" type="button">Start Live Stream</button>
+                  <button id="appendFileBtn" class="btn btn-primary btn-sm" type="button">Append Log File</button>
+                </div>
+              </div>
+              <input id="appendFileInput" type="file" accept=".log,.txt,.access,.out,text/plain" hidden />
+
+              <label class="field" style="margin-bottom: 10px;">
+                <span>Paste Raw Syslog / Apache / Nginx Log Lines</span>
+                <textarea id="pasteLogInput" class="input collector-textarea" rows="7" placeholder="Dec 10 19:22:01 bastion sshd[9102]: Failed password for root from 193.32.162.14 port 44120 ssh2"></textarea>
+              </label>
+
+              <div class="card-controls">
+                <button id="ingestAppendBtn" class="btn btn-primary" type="button">Append to Active Buffer</button>
+                <button id="ingestReplaceBtn" class="btn btn-secondary" type="button">Replace Active Buffer</button>
+                <span id="liveStreamStatus" class="muted">Live stream idle</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Active Collection Sources</h2>
+                  <p class="card-sub">Sources merged into the current SOC analysis session</p>
+                </div>
+                <span class="mono muted" id="collectorTotalLines">0 lines</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Source</th>
+                      <th>Method</th>
+                      <th class="num">Lines</th>
+                      <th>Collected At</th>
+                    </tr>
+                  </thead>
+                  <tbody id="collectorSourcesBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW: AI THREAT ANALYSIS & DETECTIONS -->
+        <section id="view-analysis" class="view-pane" hidden>
+          <section class="kpi-grid soc-kpi-4" aria-label="AI Threat Intelligence">
+            <article class="kpi-card">
+              <span class="kpi-label">AI Threat Score</span>
+              <strong class="kpi-value text-danger" id="aiRiskScore">0 / 100</strong>
+              <span class="kpi-sub" id="aiPrioritySub">P4 — Low</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Kill-Chain Stage</span>
+              <strong class="kpi-value kpi-sm-val" id="aiKillChain">Baseline</strong>
+              <span class="kpi-sub">Behavioral stage classification</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Correlated Detections</span>
+              <strong class="kpi-value text-warn" id="aiDetectionsCount">0</strong>
+              <span class="kpi-sub" id="aiContainedSub">0 contained via playbook</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Primary Behavior</span>
+              <strong class="kpi-value kpi-sm-val" id="aiTopBehavior">—</strong>
+              <span class="kpi-sub" id="aiTopActorSub">Top hostile actor profile</span>
+            </article>
+          </section>
+
+          <div class="two-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Automated Detections &amp; Containment Playbooks</h2>
+                  <p class="card-sub">MITRE ATT&amp;CK rules triggered from collected telemetry</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" data-jump="reports" type="button">Open Incident Report &rarr;</button>
+              </div>
+              <div id="detectionsList" class="detections-list"></div>
+            </article>
+
+            <article class="card copilot-card">
+              <div class="card-header">
+                <div>
+                  <h2>AI SOC Analyst Copilot</h2>
+                  <p class="card-sub">Query live log telemetry, threat actors, and containment steps</p>
+                </div>
+              </div>
+              <div class="copilot-prompts">
+                <button class="chip-btn" data-prompt="Summarize this incident" type="button">Summarize incident</button>
+                <button class="chip-btn" data-prompt="Who is the top attacker?" type="button">Top attackers</button>
+                <button class="chip-btn" data-prompt="When was the peak attack hour?" type="button">Peak window</button>
+                <button class="chip-btn" data-prompt="Which MITRE techniques were detected?" type="button">MITRE techniques</button>
+                <button class="chip-btn" data-prompt="What remediation actions should I take?" type="button">Remediation plan</button>
+              </div>
+              <div id="copilotMessages" class="copilot-messages"></div>
+              <form id="copilotForm" class="copilot-form">
+                <input id="copilotInput" class="input" type="text" placeholder="Ask about attackers, peak hours, targets, or remediation..." required />
+                <button class="btn btn-primary" type="submit">Ask</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW: INCIDENT REPORTS -->
+        <section id="view-reports" class="view-pane" hidden>
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="reportHeading">Automated SOC Incident Report</h2>
+                <p class="card-sub" id="reportSub">Automatically compiled from detections, IOCs, and remediation playbooks</p>
+              </div>
+              <div class="card-controls no-print">
+                <button id="copyReportBtn" class="btn btn-secondary" type="button">Copy Markdown</button>
+                <button id="downloadReportMdBtn" class="btn btn-secondary" type="button">Download .md</button>
+                <button id="printReportBtn" class="btn btn-primary" type="button">Print / Save PDF</button>
+              </div>
+            </div>
+
+            <div id="reportDocument" class="report-doc"></div>
+          </article>
+        </section>
+
         <!-- VIEW 4: DIAGNOSTICS & SUPPORTED FORMATS -->
         <section id="view-diagnostics" class="view-pane" hidden>
           <div class="diag-grid">
@@ -444,9 +585,9 @@
                   <h2>Parser Self-Test Suite</h2>
                   <p class="card-sub" id="selfTestSummary">Verify regex rules, format detection, and aggregation metrics</p>
                 </div>
-                <button id="runSelfTestBtn" class="btn btn-primary" type="button">Run 20 Checks</button>
+                <button id="runSelfTestBtn" class="btn btn-primary" type="button">Run Self-Tests</button>
               </div>
-              <pre id="selfTestOutput" class="test-output">Click "Run 20 Checks" to execute the full parser verification suite.</pre>
+              <pre id="selfTestOutput" class="test-output">Click "Run Self-Tests" to execute the parser &amp; SOC engine verification suite.</pre>
             </article>
 
             <article class="card">
@@ -476,6 +617,7 @@ Dec 10 03:05:11 prod-web-01 sshd[4102]: Invalid user postgres from 103.149.28.11
 
   <script src="auth.js"></script>
   <script src="parser.js"></script>
+  <script src="soc-engine.js"></script>
   <script src="charts.js"></script>
   <script src="samples.js"></script>
   <script src="app.js"></script>

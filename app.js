@@ -1,5 +1,5 @@
 /**
- * SentinelLog — Enterprise SIEM Log Analyzer Controller
+ * SENTINEX — AI-Powered SOC & Security Log Analyzer Controller
  */
 (function () {
   'use strict';
@@ -7,18 +7,29 @@
   const { analyzeLogAsync, detectLogFormat, parseAuthLine, parseApacheLine } = window.SecurityLogParser;
   const { HourlyChart, ThreatDonutChart } = window.SecurityLogCharts;
   const Auth = window.SentinelAuth;
+  const SocEngine = window.SocAutomationEngine;
 
   const PAGE_SIZE = 50;
 
   const VIEW_TITLES = {
     overview: 'Security Overview',
+    collector: 'Log Collector',
+    analysis: 'AI Threat Analysis',
     actors: 'Threat Actors',
     events: 'Event Stream',
+    reports: 'Incident Reports',
     diagnostics: 'Parser Diagnostics'
   };
 
   const state = {
     analysis: null,
+    intel: null,
+    rawBuffer: '',
+    collectedSources: [],
+    containedIds: new Set(),
+    copilotMessages: [],
+    liveStreamTimer: null,
+    liveTick: 0,
     fileName: '',
     activeView: 'overview',
     chartMode: '24h',
@@ -61,11 +72,15 @@
     navItems: document.querySelectorAll('.nav-item[data-view]'),
     viewPanes: {
       overview: document.getElementById('view-overview'),
+      collector: document.getElementById('view-collector'),
+      analysis: document.getElementById('view-analysis'),
       actors: document.getElementById('view-actors'),
       events: document.getElementById('view-events'),
+      reports: document.getElementById('view-reports'),
       diagnostics: document.getElementById('view-diagnostics')
     },
     viewTitle: document.getElementById('viewTitle'),
+    navAlertsCount: document.getElementById('navAlertsCount'),
     navActorsCount: document.getElementById('navActorsCount'),
     navEventsCount: document.getElementById('navEventsCount'),
 
@@ -131,7 +146,37 @@
 
     runSelfTestBtn: document.getElementById('runSelfTestBtn'),
     selfTestSummary: document.getElementById('selfTestSummary'),
-    selfTestOutput: document.getElementById('selfTestOutput')
+    selfTestOutput: document.getElementById('selfTestOutput'),
+
+    // Collector, AI Analysis & Reports
+    toggleLiveStreamBtn: document.getElementById('toggleLiveStreamBtn'),
+    appendFileBtn: document.getElementById('appendFileBtn'),
+    appendFileInput: document.getElementById('appendFileInput'),
+    pasteLogInput: document.getElementById('pasteLogInput'),
+    ingestAppendBtn: document.getElementById('ingestAppendBtn'),
+    ingestReplaceBtn: document.getElementById('ingestReplaceBtn'),
+    liveStreamStatus: document.getElementById('liveStreamStatus'),
+    collectorTotalLines: document.getElementById('collectorTotalLines'),
+    collectorSourcesBody: document.getElementById('collectorSourcesBody'),
+
+    aiRiskScore: document.getElementById('aiRiskScore'),
+    aiPrioritySub: document.getElementById('aiPrioritySub'),
+    aiKillChain: document.getElementById('aiKillChain'),
+    aiDetectionsCount: document.getElementById('aiDetectionsCount'),
+    aiContainedSub: document.getElementById('aiContainedSub'),
+    aiTopBehavior: document.getElementById('aiTopBehavior'),
+    aiTopActorSub: document.getElementById('aiTopActorSub'),
+    detectionsList: document.getElementById('detectionsList'),
+    copilotMessages: document.getElementById('copilotMessages'),
+    copilotForm: document.getElementById('copilotForm'),
+    copilotInput: document.getElementById('copilotInput'),
+
+    reportHeading: document.getElementById('reportHeading'),
+    reportSub: document.getElementById('reportSub'),
+    reportDocument: document.getElementById('reportDocument'),
+    copyReportBtn: document.getElementById('copyReportBtn'),
+    downloadReportMdBtn: document.getElementById('downloadReportMdBtn'),
+    printReportBtn: document.getElementById('printReportBtn')
   };
 
   function escapeHtml(str) {
@@ -183,40 +228,85 @@
     els.loadApacheSampleBtn.classList.toggle('active', activeName === 'sample-apache.log');
   }
 
-  async function processLogText(text, fileName, forcedFormat) {
+  async function processLogText(text, fileName, forcedFormat, options = {}) {
     if (forcedFormat) {
       els.formatSelect.value = forcedFormat;
     }
 
-    els.progressBarWrap.hidden = false;
-    els.progressLabel.textContent = `Parsing ${fileName}...`;
-    els.progressPct.textContent = '0%';
-    els.progressFill.style.width = '0%';
+    const append = Boolean(options.append);
+    const silent = Boolean(options.silent);
+    const sourceMethod = options.method || 'Upload';
+
+    const combinedText = append && state.rawBuffer
+      ? `${state.rawBuffer.trimEnd()}\n${text}`
+      : text;
+
+    if (!silent) {
+      els.progressBarWrap.hidden = false;
+      els.progressLabel.textContent = `Parsing ${fileName}...`;
+      els.progressPct.textContent = '0%';
+      els.progressFill.style.width = '0%';
+    }
 
     try {
-      const result = await analyzeLogAsync(text, {
+      const result = await analyzeLogAsync(combinedText, {
         format: els.formatSelect.value,
         onProgress: (pct) => {
-          els.progressPct.textContent = `${pct}%`;
-          els.progressFill.style.width = `${pct}%`;
+          if (!silent) {
+            els.progressPct.textContent = `${pct}%`;
+            els.progressFill.style.width = `${pct}%`;
+          }
         }
       });
 
+      const incomingLines = text.split(/\r?\n/).filter((l) => l.trim()).length;
+      if (!append) {
+        state.collectedSources = [];
+        state.containedIds = new Set();
+        state.copilotMessages = [];
+      }
+
+      if (sourceMethod === 'Live Stream') {
+        const existingLive = state.collectedSources.find((s) => s.method === 'Live Stream');
+        if (existingLive) {
+          existingLive.lines += incomingLines;
+          existingLive.time = new Date().toLocaleTimeString();
+        } else {
+          state.collectedSources.push({ name: fileName, method: sourceMethod, lines: incomingLines, time: new Date().toLocaleTimeString() });
+        }
+      } else {
+        state.collectedSources.push({ name: fileName, method: sourceMethod, lines: incomingLines, time: new Date().toLocaleTimeString() });
+      }
+
+      state.rawBuffer = combinedText;
       state.analysis = result;
-      state.fileName = fileName;
-      state.selectedIp = null;
-      state.selectedHour = null;
-      state.selectedTarget = null;
-      state.actorSearch = '';
-      state.searchQuery = '';
-      state.categoryFilter = 'threats';
-      state.page = 1;
+      state.fileName = state.collectedSources.length > 1
+        ? `${state.collectedSources[0].name} (+${state.collectedSources.length - 1} sources)`
+        : fileName;
 
-      els.actorSearchInput.value = '';
-      els.searchInput.value = '';
-      els.categoryFilter.value = 'threats';
+      const session = Auth.getSession();
+      state.intel = SocEngine.analyzeThreats(result, {
+        fileName: state.fileName,
+        analyst: session ? `${session.username} (${session.role})` : 'SOC Analyst'
+      });
+      for (const det of state.intel.detections) {
+        if (state.containedIds.has(det.id)) det.status = 'contained';
+      }
+
+      if (!append) {
+        state.selectedIp = null;
+        state.selectedHour = null;
+        state.selectedTarget = null;
+        state.actorSearch = '';
+        state.searchQuery = '';
+        state.categoryFilter = 'threats';
+        state.page = 1;
+        els.actorSearchInput.value = '';
+        els.searchInput.value = '';
+        els.categoryFilter.value = 'threats';
+      }
+
       els.progressBarWrap.hidden = true;
-
       updateSampleButtons(fileName);
       renderAll();
     } catch (err) {
@@ -225,11 +315,14 @@
     }
   }
 
-  function handleFile(file) {
+  function handleFile(file, append) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      processLogText(String(reader.result || ''), file.name);
+      processLogText(String(reader.result || ''), file.name, null, {
+        append: Boolean(append),
+        method: append ? 'Appended File' : 'File Upload'
+      });
     };
     reader.onerror = () => {
       alert('Could not read the selected file.');
@@ -317,6 +410,7 @@
     els.fileNameDisplay.textContent = state.fileName;
     els.fileStatsDisplay.textContent = `${a.parsedLines.toLocaleString()} lines • ${a.elapsedMs}ms`;
 
+    els.navAlertsCount.textContent = state.intel ? state.intel.detections.length.toLocaleString() : '0';
     els.navActorsCount.textContent = a.attackerIpCount.toLocaleString();
     els.navEventsCount.textContent = (a.failedLogins + a.suspiciousEvents).toLocaleString();
 
@@ -351,6 +445,237 @@
     renderAttackersTables();
     renderTargetsAndTypes();
     applyEventFilters();
+    renderCollector();
+    renderThreatAnalysis();
+    renderIncidentReport();
+  }
+
+  function renderCollector() {
+    if (!els.collectorSourcesBody) return;
+    const total = state.collectedSources.reduce((acc, s) => acc + s.lines, 0);
+    els.collectorTotalLines.textContent = `${total.toLocaleString()} lines buffered`;
+    if (state.collectedSources.length === 0) {
+      els.collectorSourcesBody.innerHTML = '<tr><td colspan="4" class="muted">No sources collected yet.</td></tr>';
+      return;
+    }
+    els.collectorSourcesBody.innerHTML = state.collectedSources.map((s) => `
+      <tr>
+        <td class="mono">${escapeHtml(s.name)}</td>
+        <td><span class="det-id">${escapeHtml(s.method)}</span></td>
+        <td class="num">${s.lines.toLocaleString()}</td>
+        <td class="mono muted nowrap">${escapeHtml(s.time)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderThreatAnalysis() {
+    const intel = state.intel;
+    if (!intel) return;
+
+    els.aiRiskScore.textContent = `${intel.riskScore} / 100`;
+    els.aiPrioritySub.textContent = intel.priority;
+    els.aiKillChain.textContent = intel.killChain;
+    els.aiDetectionsCount.textContent = intel.detections.length.toLocaleString();
+    const containedCount = intel.detections.filter((d) => d.status === 'contained').length;
+    els.aiContainedSub.textContent = `${containedCount} contained via playbook`;
+
+    const topProf = intel.ipProfiles[0];
+    els.aiTopBehavior.textContent = topProf ? topProf.classification : 'Baseline';
+    els.aiTopActorSub.textContent = topProf ? `${topProf.ip} (${topProf.sharePct}% share)` : 'No hostile actors';
+
+    if (intel.detections.length === 0) {
+      els.detectionsList.innerHTML = '<div class="muted">No automated security detections triggered on this dataset.</div>';
+    } else {
+      els.detectionsList.innerHTML = intel.detections.map((d) => {
+        const isContained = d.status === 'contained';
+        return `
+          <div class="detection-card ${isContained ? 'is-contained' : ''}">
+            <div class="detection-top">
+              <div class="detection-title-wrap">
+                <span class="det-id">${escapeHtml(d.id)}</span>
+                <span class="sev-tag sev-${escapeHtml(d.severity)}">${escapeHtml(d.severity)}</span>
+                <span class="mitre-tag">${escapeHtml(d.mitreId)} • ${escapeHtml(d.mitreTactic)}</span>
+              </div>
+              <span class="mono muted">${d.confidence}% conf.</span>
+            </div>
+            <div class="detection-title">${escapeHtml(d.title)}</div>
+            <div class="detection-summary">${escapeHtml(d.summary)}</div>
+            <div class="detection-actions">
+              <code class="cmd-snippet">${escapeHtml(d.command)}</code>
+              <button type="button" class="btn ${isContained ? 'btn-secondary' : 'btn-primary'} btn-sm playbook-btn" data-det-id="${escapeHtml(d.id)}" ${isContained ? 'disabled' : ''}>
+                ${isContained ? 'Contained ✓' : 'Execute Playbook'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (state.copilotMessages.length === 0) {
+      state.copilotMessages.push({
+        role: 'ai',
+        text: SocEngine.answerAnalystQuery('summarize', state.analysis, intel)
+      });
+    }
+    renderCopilotMessages();
+  }
+
+  function formatInlineMarkdown(raw) {
+    let s = escapeHtml(raw);
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return s;
+  }
+
+  function formatCopilotMarkdown(text) {
+    const lines = String(text || '').split(/\r?\n/);
+    const out = [];
+    let listType = null;
+
+    const closeList = () => {
+      if (listType) {
+        out.push(`</${listType}>`);
+        listType = null;
+      }
+    };
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        closeList();
+        continue;
+      }
+      if (line.startsWith('### ')) {
+        closeList();
+        out.push(`<h4>${formatInlineMarkdown(line.slice(4))}</h4>`);
+      } else if (/^[-•]\s+/.test(line)) {
+        if (listType !== 'ul') {
+          closeList();
+          listType = 'ul';
+          out.push('<ul>');
+        }
+        out.push(`<li>${formatInlineMarkdown(line.replace(/^[-•]\s+/, ''))}</li>`);
+      } else if (/^\d+\.\s+/.test(line)) {
+        if (listType !== 'ol') {
+          closeList();
+          listType = 'ol';
+          out.push('<ol>');
+        }
+        out.push(`<li>${formatInlineMarkdown(line.replace(/^\d+\.\s+/, ''))}</li>`);
+      } else {
+        closeList();
+        out.push(`<p>${formatInlineMarkdown(line)}</p>`);
+      }
+    }
+    closeList();
+    return out.join('');
+  }
+
+  function renderCopilotMessages() {
+    if (!els.copilotMessages) return;
+    els.copilotMessages.innerHTML = state.copilotMessages.map((m) => `
+      <div class="msg-bubble ${m.role === 'user' ? 'msg-user' : 'msg-ai'}">
+        <div class="msg-role">${m.role === 'user' ? 'ANALYST' : 'SOC AI COPILOT'}</div>
+        <div class="msg-body">${m.role === 'user' ? escapeHtml(m.text) : formatCopilotMarkdown(m.text)}</div>
+      </div>
+    `).join('');
+    els.copilotMessages.scrollTop = els.copilotMessages.scrollHeight;
+  }
+
+  function renderIncidentReport() {
+    const a = state.analysis;
+    const intel = state.intel;
+    if (!a || !intel || !els.reportDocument) return;
+
+    els.reportHeading.textContent = `Incident Report — ${intel.incidentId}`;
+    els.reportSub.textContent = `Auto-generated ${new Date(intel.generatedAt).toLocaleString()} • Assigned to ${intel.analyst}`;
+
+    const threatPct = a.parsedLines > 0 ? ((intel.totalThreats / a.parsedLines) * 100).toFixed(1) : '0.0';
+    const peakTxt = a.peakHour ? `${a.peakHour.label} (${a.peakHour.failed + a.peakHour.suspicious} threats)` : 'N/A';
+
+    els.reportDocument.innerHTML = `
+      <div class="report-banner">
+        <div>
+          <div class="report-id">${escapeHtml(intel.incidentId)} • AUTO-GENERATED SOC REPORT</div>
+          <h3>Security Incident Assessment — ${escapeHtml(intel.fileName)}</h3>
+        </div>
+        <span class="status-pill status-${intel.riskScore >= 75 ? 'critical' : intel.riskScore >= 50 ? 'high' : intel.riskScore >= 25 ? 'medium' : 'low'}">
+          <span class="dot"></span>
+          <span>${escapeHtml(intel.priority)} (${intel.riskScore}/100)</span>
+        </span>
+      </div>
+
+      <div class="report-meta-grid">
+        <div class="report-meta-item"><span>Assigned Analyst</span><strong>${escapeHtml(intel.analyst)}</strong></div>
+        <div class="report-meta-item"><span>Telemetry Schema</span><strong>${a.format.toUpperCase()} (${a.parsedLines.toLocaleString()} lines)</strong></div>
+        <div class="report-meta-item"><span>Kill-Chain Stage</span><strong>${escapeHtml(intel.killChain)}</strong></div>
+        <div class="report-meta-item"><span>Peak Attack Window</span><strong>${escapeHtml(peakTxt)}</strong></div>
+      </div>
+
+      <div class="report-section">
+        <h4>1. Executive Summary</h4>
+        <p>Automated SOC correlation analyzed <strong>${a.parsedLines.toLocaleString()}</strong> log events and flagged <strong>${intel.totalThreats.toLocaleString()}</strong> malicious or suspicious events (<strong>${threatPct}%</strong> of observed traffic), consisting of <strong>${a.failedLogins.toLocaleString()}</strong> failed authentication attempts and <strong>${a.suspiciousEvents.toLocaleString()}</strong> suspicious probes across <strong>${a.attackerIpCount}</strong> hostile source IP(s).</p>
+      </div>
+
+      <div class="report-section">
+        <h4>2. Correlated MITRE ATT&amp;CK Detections (${intel.detections.length})</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Severity</th><th>MITRE</th><th>Detection</th><th class="num">Evidence</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              ${intel.detections.length === 0
+                ? '<tr><td colspan="6" class="muted">No automated detections triggered.</td></tr>'
+                : intel.detections.map((d) => `
+                  <tr>
+                    <td class="mono">${escapeHtml(d.id)}</td>
+                    <td><span class="sev-tag sev-${escapeHtml(d.severity)}">${escapeHtml(d.severity)}</span></td>
+                    <td class="mono">${escapeHtml(d.mitreId)}</td>
+                    <td>${escapeHtml(d.title)}</td>
+                    <td class="num">${d.evidenceCount.toLocaleString()}</td>
+                    <td class="mono">${escapeHtml(d.status.toUpperCase())}</td>
+                  </tr>
+                `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h4>3. Indicators of Compromise (Top Hostile IPs)</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>IP Address</th><th>Classification</th><th>Severity</th><th class="num">Failed</th><th class="num">Susp.</th><th class="num">Share</th><th>Targeted Assets</th></tr>
+            </thead>
+            <tbody>
+              ${intel.ipProfiles.length === 0
+                ? '<tr><td colspan="7" class="muted">No hostile IPs recorded.</td></tr>'
+                : intel.ipProfiles.map((ip) => `
+                  <tr>
+                    <td class="mono">${escapeHtml(ip.ip)}</td>
+                    <td>${escapeHtml(ip.classification)}</td>
+                    <td><span class="sev-tag sev-${escapeHtml(ip.severity)}">${escapeHtml(ip.severity)}</span></td>
+                    <td class="num">${ip.failedCount.toLocaleString()}</td>
+                    <td class="num">${ip.suspiciousCount.toLocaleString()}</td>
+                    <td class="num">${ip.sharePct}%</td>
+                    <td class="mono muted">${ip.topTargets.slice(0, 3).map((t) => `${escapeHtml(t.name)} (${t.count})`).join(', ') || '—'}</td>
+                  </tr>
+                `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h4>4. Automated Containment &amp; Remediation Plan</h4>
+        <ol class="rec-list">
+          ${intel.recommendations.map((r) => `<li><strong>[${escapeHtml(r.priority)}] ${escapeHtml(r.title)}:</strong> ${escapeHtml(r.detail)}</li>`).join('')}
+        </ol>
+      </div>
+    `;
   }
 
   function updateChart() {
@@ -683,6 +1008,12 @@
     assert(apacheRes.suspiciousEvents === 44, `Apache suspicious probes = 44 (${apacheRes.suspiciousEvents})`);
     assert(apacheRes.peakHour && apacheRes.peakHour.hour === 14, `Apache peak attack hour is 14:00`);
 
+    const authIntel = SocEngine.analyzeThreats(authRes, { fileName: 'sample-auth.log', analyst: 'admin' });
+    assert(authIntel && authIntel.riskScore >= 70 && authIntel.detections.length >= 3, `Generates SOC detections (score ${authIntel?.riskScore})`);
+    assert(authIntel.detections.some((d) => d.mitreId === 'T1110.001'), 'Maps SSH brute force to MITRE T1110.001');
+    const mdReport = SocEngine.generateIncidentReportMarkdown(authRes, authIntel);
+    assert(mdReport.includes(authIntel.incidentId), `Generates incident report ${authIntel.incidentId}`);
+
     els.selfTestSummary.textContent = `${passed} passed, ${failed} failed`;
     els.selfTestSummary.className = failed === 0 ? 'card-sub test-pass' : 'card-sub test-fail';
     els.selfTestOutput.textContent = results.join('\n');
@@ -864,6 +1195,142 @@
 
   els.runSelfTestBtn.addEventListener('click', runSelfTests);
 
+  // Collector, Live Stream, Playbook & Incident Report Listeners
+  function stopLiveStream() {
+    if (state.liveStreamTimer) {
+      clearInterval(state.liveStreamTimer);
+      state.liveStreamTimer = null;
+    }
+    if (els.toggleLiveStreamBtn) els.toggleLiveStreamBtn.textContent = 'Start Live Stream';
+    if (els.liveStreamStatus) els.liveStreamStatus.textContent = 'Live stream idle';
+  }
+
+  function buildSimulatedLogBatch() {
+    state.liveTick++;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const mon = months[now.getMonth()];
+    const day = String(now.getDate()).padStart(2, '0');
+
+    if (state.analysis && state.analysis.format === 'apache') {
+      const ips = ['198.51.100.77', '203.0.113.42', '45.142.212.61'];
+      const ip = ips[state.liveTick % ips.length];
+      return `${ip} - - [${day}/${mon}/${now.getFullYear()}:${hh}:${mm}:${ss} +0000] "POST /api/auth/login HTTP/1.1" 401 412 "-" "python-requests/2.31.0"\n` +
+        `203.0.113.42 - - [${day}/${mon}/${now.getFullYear()}:${hh}:${mm}:${ss} +0000] "GET /.env HTTP/1.1" 404 412 "-" "Nuclei/3.2"`;
+    }
+    const ips = ['185.220.101.47', '45.155.205.91', '193.32.162.14'];
+    const users = ['root', 'admin', 'postgres', 'devops'];
+    const ip = ips[state.liveTick % ips.length];
+    const user = users[state.liveTick % users.length];
+    const pid = 9000 + state.liveTick;
+    return `${mon} ${day} ${hh}:${mm}:${ss} soc-sensor-01 sshd[${pid}]: Failed password for ${user} from ${ip} port ${42000 + state.liveTick} ssh2\n` +
+      `${mon} ${day} ${hh}:${mm}:${ss} soc-sensor-01 sshd[${pid + 1}]: Invalid user oracle from ${ip} port ${42100 + state.liveTick}`;
+  }
+
+  els.toggleLiveStreamBtn.addEventListener('click', () => {
+    if (state.liveStreamTimer) {
+      stopLiveStream();
+      return;
+    }
+    els.toggleLiveStreamBtn.textContent = 'Stop Live Stream';
+    els.liveStreamStatus.textContent = 'Streaming telemetry every 2s...';
+    state.liveStreamTimer = setInterval(() => {
+      if (els.workspace.hidden) {
+        stopLiveStream();
+        return;
+      }
+      processLogText(buildSimulatedLogBatch(), 'live-soc-sensor.stream', null, {
+        append: true,
+        silent: true,
+        method: 'Live Stream'
+      });
+    }, 2000);
+  });
+
+  els.appendFileBtn.addEventListener('click', () => els.appendFileInput.click());
+  els.appendFileInput.addEventListener('change', (e) => {
+    handleFile(e.target.files[0], true);
+    e.target.value = '';
+  });
+
+  els.ingestAppendBtn.addEventListener('click', () => {
+    const raw = els.pasteLogInput.value.trim();
+    if (!raw) return;
+    processLogText(raw, `pasted-logs-${Date.now().toString().slice(-4)}.log`, null, {
+      append: true,
+      method: 'Manual Paste'
+    });
+    els.pasteLogInput.value = '';
+  });
+
+  els.ingestReplaceBtn.addEventListener('click', () => {
+    const raw = els.pasteLogInput.value.trim();
+    if (!raw) return;
+    processLogText(raw, `manual-ingest-${Date.now().toString().slice(-4)}.log`, 'auto', {
+      append: false,
+      method: 'Manual Paste'
+    });
+    els.pasteLogInput.value = '';
+  });
+
+  els.detectionsList.addEventListener('click', (e) => {
+    const btn = e.target.closest('.playbook-btn[data-det-id]');
+    if (!btn) return;
+    const detId = btn.getAttribute('data-det-id');
+    state.containedIds.add(detId);
+    if (state.intel) {
+      const det = state.intel.detections.find((d) => d.id === detId);
+      if (det) det.status = 'contained';
+      renderThreatAnalysis();
+      renderIncidentReport();
+    }
+  });
+
+  function submitCopilotQuestion(q) {
+    const clean = String(q || '').trim();
+    if (!clean) return;
+    state.copilotMessages.push({ role: 'user', text: clean });
+    const answer = SocEngine.answerAnalystQuery(clean, state.analysis, state.intel);
+    state.copilotMessages.push({ role: 'ai', text: answer });
+    renderCopilotMessages();
+  }
+
+  els.copilotForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitCopilotQuestion(els.copilotInput.value);
+    els.copilotInput.value = '';
+  });
+
+  document.querySelectorAll('.chip-btn[data-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      submitCopilotQuestion(btn.getAttribute('data-prompt'));
+    });
+  });
+
+  els.copyReportBtn.addEventListener('click', async () => {
+    const md = SocEngine.generateIncidentReportMarkdown(state.analysis, state.intel);
+    if (!md) return;
+    try {
+      await navigator.clipboard.writeText(md);
+      const prev = els.copyReportBtn.textContent;
+      els.copyReportBtn.textContent = 'Copied ✓';
+      setTimeout(() => { els.copyReportBtn.textContent = prev; }, 1600);
+    } catch (_) {
+      downloadFile(md, `${state.intel.incidentId}-report.md`, 'text/markdown;charset=utf-8');
+    }
+  });
+
+  els.downloadReportMdBtn.addEventListener('click', () => {
+    const md = SocEngine.generateIncidentReportMarkdown(state.analysis, state.intel);
+    if (!md) return;
+    downloadFile(md, `${state.intel.incidentId}-report.md`, 'text/markdown;charset=utf-8');
+  });
+
+  els.printReportBtn.addEventListener('click', () => window.print());
+
   // Authentication Gate Logic
   function showAuthError(msg) {
     if (!msg) {
@@ -908,6 +1375,7 @@
   }
 
   function lockWorkspace() {
+    stopLiveStream();
     Auth.logout();
     state.analysis = null;
     els.workspace.hidden = true;

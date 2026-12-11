@@ -1,4 +1,4 @@
-# Security Log Analyzer
+# SENTINEX — AI-Powered SOC & Security Log Analyzer
 
 A fast, zero-dependency, browser-based **Security Log Analyzer** for inspecting large Linux `auth.log` / `secure` logs and Apache/Nginx access logs locally without uploading data to external servers.
 

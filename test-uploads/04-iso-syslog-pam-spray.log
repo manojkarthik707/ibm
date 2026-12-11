@@ -1,0 +1,97 @@
+2026-12-11T11:00:00Z db-node-03 sshd[7000]: Invalid user postgres from 89.248.165.90 port 50000
+2026-12-11T11:00:00Z db-node-03 sshd[7000]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=postgres
+2026-12-11T11:01:09Z db-node-03 sshd[7001]: Invalid user elastic from 141.98.10.214 port 50001
+2026-12-11T11:01:09Z db-node-03 sshd[7001]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=elastic
+2026-12-11T11:02:18Z db-node-03 sshd[7002]: Invalid user redis from 141.98.10.214 port 50002
+2026-12-11T11:02:18Z db-node-03 sshd[7002]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=redis
+2026-12-11T11:03:27Z db-node-03 sshd[7003]: Invalid user mongo from 89.248.165.90 port 50003
+2026-12-11T11:03:27Z db-node-03 sshd[7003]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=mongo
+2026-12-11T11:04:36Z db-node-03 sshd[7004]: Invalid user kafka from 141.98.10.214 port 50004
+2026-12-11T11:04:36Z db-node-03 sshd[7004]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=kafka
+2026-12-11T11:05:45Z db-node-03 sshd[7005]: Invalid user jenkins from 141.98.10.214 port 50005
+2026-12-11T11:05:45Z db-node-03 sshd[7005]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=jenkins
+2026-12-11T11:06:54Z db-node-03 sshd[7006]: Invalid user gitlab from 89.248.165.90 port 50006
+2026-12-11T11:06:54Z db-node-03 sshd[7006]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=gitlab
+2026-12-11T11:07:03Z db-node-03 sshd[7007]: Invalid user vault from 141.98.10.214 port 50007
+2026-12-11T11:07:03Z db-node-03 sshd[7007]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=vault
+2026-12-11T11:08:12Z db-node-03 sshd[7008]: Invalid user consul from 141.98.10.214 port 50008
+2026-12-11T11:08:12Z db-node-03 sshd[7008]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=consul
+2026-12-11T11:09:21Z db-node-03 sshd[7009]: Invalid user rabbitmq from 89.248.165.90 port 50009
+2026-12-11T11:09:21Z db-node-03 sshd[7009]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=rabbitmq
+2026-12-11T11:10:30Z db-node-03 sshd[7010]: Invalid user mysql from 141.98.10.214 port 50010
+2026-12-11T11:10:30Z db-node-03 sshd[7010]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=mysql
+2026-12-11T11:11:39Z db-node-03 sshd[7011]: Invalid user grafana from 141.98.10.214 port 50011
+2026-12-11T11:11:39Z db-node-03 sshd[7011]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=grafana
+2026-12-11T11:12:48Z db-node-03 sshd[7012]: Invalid user postgres from 89.248.165.90 port 50012
+2026-12-11T11:12:48Z db-node-03 sshd[7012]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=postgres
+2026-12-11T11:13:57Z db-node-03 sshd[7013]: Invalid user elastic from 141.98.10.214 port 50013
+2026-12-11T11:13:57Z db-node-03 sshd[7013]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=elastic
+2026-12-11T11:14:06Z db-node-03 sshd[7014]: Invalid user redis from 141.98.10.214 port 50014
+2026-12-11T11:14:06Z db-node-03 sshd[7014]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=redis
+2026-12-11T11:15:15Z db-node-03 sshd[7015]: Invalid user mongo from 89.248.165.90 port 50015
+2026-12-11T11:15:15Z db-node-03 sshd[7015]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=mongo
+2026-12-11T11:16:24Z db-node-03 sshd[7016]: Invalid user kafka from 141.98.10.214 port 50016
+2026-12-11T11:16:24Z db-node-03 sshd[7016]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=kafka
+2026-12-11T11:17:33Z db-node-03 sshd[7017]: Invalid user jenkins from 141.98.10.214 port 50017
+2026-12-11T11:17:33Z db-node-03 sshd[7017]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=jenkins
+2026-12-11T11:18:42Z db-node-03 sshd[7018]: Invalid user gitlab from 89.248.165.90 port 50018
+2026-12-11T11:18:42Z db-node-03 sshd[7018]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=gitlab
+2026-12-11T11:19:51Z db-node-03 sshd[7019]: Invalid user vault from 141.98.10.214 port 50019
+2026-12-11T11:19:51Z db-node-03 sshd[7019]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=vault
+2026-12-11T11:20:00Z db-node-03 sshd[7020]: Invalid user consul from 141.98.10.214 port 50020
+2026-12-11T11:20:00Z db-node-03 sshd[7020]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=consul
+2026-12-11T11:21:09Z db-node-03 sshd[7021]: Invalid user rabbitmq from 89.248.165.90 port 50021
+2026-12-11T11:21:09Z db-node-03 sshd[7021]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=rabbitmq
+2026-12-11T11:22:18Z db-node-03 sshd[7022]: Invalid user mysql from 141.98.10.214 port 50022
+2026-12-11T11:22:18Z db-node-03 sshd[7022]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=mysql
+2026-12-11T11:23:27Z db-node-03 sshd[7023]: Invalid user grafana from 141.98.10.214 port 50023
+2026-12-11T11:23:27Z db-node-03 sshd[7023]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=grafana
+2026-12-11T11:24:36Z db-node-03 sshd[7024]: Invalid user postgres from 89.248.165.90 port 50024
+2026-12-11T11:24:36Z db-node-03 sshd[7024]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=postgres
+2026-12-11T11:25:45Z db-node-03 sshd[7025]: Invalid user elastic from 141.98.10.214 port 50025
+2026-12-11T11:25:45Z db-node-03 sshd[7025]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=elastic
+2026-12-11T11:26:54Z db-node-03 sshd[7026]: Invalid user redis from 141.98.10.214 port 50026
+2026-12-11T11:26:54Z db-node-03 sshd[7026]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=redis
+2026-12-11T11:27:03Z db-node-03 sshd[7027]: Invalid user mongo from 89.248.165.90 port 50027
+2026-12-11T11:27:03Z db-node-03 sshd[7027]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=mongo
+2026-12-11T11:28:12Z db-node-03 sshd[7028]: Invalid user kafka from 141.98.10.214 port 50028
+2026-12-11T11:28:12Z db-node-03 sshd[7028]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=kafka
+2026-12-11T11:29:21Z db-node-03 sshd[7029]: Invalid user jenkins from 141.98.10.214 port 50029
+2026-12-11T11:29:21Z db-node-03 sshd[7029]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=jenkins
+2026-12-11T11:30:30Z db-node-03 sshd[7030]: Invalid user gitlab from 89.248.165.90 port 50030
+2026-12-11T11:30:30Z db-node-03 sshd[7030]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=gitlab
+2026-12-11T11:31:39Z db-node-03 sshd[7031]: Invalid user vault from 141.98.10.214 port 50031
+2026-12-11T11:31:39Z db-node-03 sshd[7031]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=vault
+2026-12-11T11:32:48Z db-node-03 sshd[7032]: Invalid user consul from 141.98.10.214 port 50032
+2026-12-11T11:32:48Z db-node-03 sshd[7032]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=consul
+2026-12-11T11:33:57Z db-node-03 sshd[7033]: Invalid user rabbitmq from 89.248.165.90 port 50033
+2026-12-11T11:33:57Z db-node-03 sshd[7033]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=rabbitmq
+2026-12-11T11:34:06Z db-node-03 sshd[7034]: Invalid user mysql from 141.98.10.214 port 50034
+2026-12-11T11:34:06Z db-node-03 sshd[7034]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=mysql
+2026-12-11T11:35:15Z db-node-03 sshd[7035]: Invalid user grafana from 141.98.10.214 port 50035
+2026-12-11T11:35:15Z db-node-03 sshd[7035]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=grafana
+2026-12-11T12:36:24Z db-node-03 sshd[7036]: Invalid user postgres from 89.248.165.90 port 50036
+2026-12-11T12:36:24Z db-node-03 sshd[7036]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=postgres
+2026-12-11T12:37:33Z db-node-03 sshd[7037]: Invalid user elastic from 141.98.10.214 port 50037
+2026-12-11T12:37:33Z db-node-03 sshd[7037]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=elastic
+2026-12-11T12:38:42Z db-node-03 sshd[7038]: Invalid user redis from 141.98.10.214 port 50038
+2026-12-11T12:38:42Z db-node-03 sshd[7038]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=redis
+2026-12-11T12:39:51Z db-node-03 sshd[7039]: Invalid user mongo from 89.248.165.90 port 50039
+2026-12-11T12:39:51Z db-node-03 sshd[7039]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=mongo
+2026-12-11T12:40:00Z db-node-03 sshd[7040]: Invalid user kafka from 141.98.10.214 port 50040
+2026-12-11T12:40:00Z db-node-03 sshd[7040]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=kafka
+2026-12-11T12:41:09Z db-node-03 sshd[7041]: Invalid user jenkins from 141.98.10.214 port 50041
+2026-12-11T12:41:09Z db-node-03 sshd[7041]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=jenkins
+2026-12-11T12:42:18Z db-node-03 sshd[7042]: Invalid user gitlab from 89.248.165.90 port 50042
+2026-12-11T12:42:18Z db-node-03 sshd[7042]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=gitlab
+2026-12-11T12:43:27Z db-node-03 sshd[7043]: Invalid user vault from 141.98.10.214 port 50043
+2026-12-11T12:43:27Z db-node-03 sshd[7043]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=vault
+2026-12-11T12:44:36Z db-node-03 sshd[7044]: Invalid user consul from 141.98.10.214 port 50044
+2026-12-11T12:44:36Z db-node-03 sshd[7044]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=consul
+2026-12-11T12:45:45Z db-node-03 sshd[7045]: Invalid user rabbitmq from 89.248.165.90 port 50045
+2026-12-11T12:45:45Z db-node-03 sshd[7045]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=89.248.165.90 user=rabbitmq
+2026-12-11T12:46:54Z db-node-03 sshd[7046]: Invalid user mysql from 141.98.10.214 port 50046
+2026-12-11T12:46:54Z db-node-03 sshd[7046]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=mysql
+2026-12-11T12:47:03Z db-node-03 sshd[7047]: Invalid user grafana from 141.98.10.214 port 50047
+2026-12-11T12:47:03Z db-node-03 sshd[7047]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=141.98.10.214 user=grafana
+2026-12-11T09:00:12Z db-node-03 sshd[6990]: Accepted publickey for dba from 10.8.0.14 port 44120 ssh2

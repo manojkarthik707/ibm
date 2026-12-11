@@ -1,5 +1,5 @@
 /**
- * SentinelLog — Client-Side Authentication & Session Manager
+ * SENTINEX — Client-Side Authentication & Session Manager
  * Uses pure-JS SHA-256 hashing so authentication works identically on localhost and file://.
  */
 (function (global) {

@@ -1,0 +1,36 @@
+Dec 11 09:00:11 app-srv-01 sshd[5101]: Failed password for deploy from 178.128.94.210 port 41000 ssh2
+Dec 11 09:02:18 app-srv-01 sshd[5102]: Failed password for root from 45.134.26.192 port 41001 ssh2
+Dec 11 09:04:25 app-srv-01 sshd[5103]: Failed password for admin from 45.134.26.192 port 41002 ssh2
+Dec 11 09:06:32 app-srv-01 sshd[5104]: Failed password for ubuntu from 178.128.94.210 port 41003 ssh2
+Dec 11 09:08:39 app-srv-01 sshd[5105]: Failed password for deploy from 45.134.26.192 port 41004 ssh2
+Dec 11 09:10:46 app-srv-01 sshd[5106]: Failed password for root from 45.134.26.192 port 41005 ssh2
+Dec 11 09:12:53 app-srv-01 sshd[5107]: Failed password for admin from 178.128.94.210 port 41006 ssh2
+Dec 11 09:14:00 app-srv-01 sshd[5108]: Failed password for ubuntu from 45.134.26.192 port 41007 ssh2
+Dec 11 09:16:07 app-srv-01 sshd[5109]: Failed password for deploy from 45.134.26.192 port 41008 ssh2
+Dec 11 09:18:14 app-srv-01 sshd[5110]: Failed password for root from 178.128.94.210 port 41009 ssh2
+Dec 11 09:20:21 app-srv-01 sshd[5111]: Failed password for admin from 45.134.26.192 port 41010 ssh2
+Dec 11 09:22:28 app-srv-01 sshd[5112]: Failed password for ubuntu from 45.134.26.192 port 41011 ssh2
+Dec 11 09:24:35 app-srv-01 sshd[5113]: Failed password for deploy from 178.128.94.210 port 41012 ssh2
+Dec 11 09:26:42 app-srv-01 sshd[5114]: Failed password for root from 45.134.26.192 port 41013 ssh2
+Dec 11 09:28:49 app-srv-01 sshd[5115]: Failed password for admin from 45.134.26.192 port 41014 ssh2
+Dec 11 09:30:56 app-srv-01 sshd[5116]: Failed password for ubuntu from 178.128.94.210 port 41015 ssh2
+Dec 11 09:32:03 app-srv-01 sshd[5117]: Failed password for deploy from 45.134.26.192 port 41016 ssh2
+Dec 11 09:34:10 app-srv-01 sshd[5118]: Failed password for root from 45.134.26.192 port 41017 ssh2
+Dec 11 09:36:17 app-srv-01 sshd[5119]: Failed password for admin from 178.128.94.210 port 41018 ssh2
+Dec 11 09:38:24 app-srv-01 sshd[5120]: Failed password for ubuntu from 45.134.26.192 port 41019 ssh2
+Dec 11 10:00:41 app-srv-01 sshd[5131]: Failed password for admin from 178.128.94.210 port 41030 ssh2
+Dec 11 10:02:48 app-srv-01 sshd[5132]: Failed password for ubuntu from 45.134.26.192 port 41031 ssh2
+Dec 11 10:40:31 app-srv-01 sshd[5121]: Failed password for deploy from 45.134.26.192 port 41020 ssh2
+Dec 11 10:42:18 app-srv-01 sshd[5190]: Accepted password for deploy from 45.134.26.192 port 49912 ssh2
+Dec 11 10:42:38 app-srv-01 sshd[5122]: Failed password for root from 178.128.94.210 port 41021 ssh2
+Dec 11 10:43:02 app-srv-01 sudo: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost= user=deploy
+Dec 11 10:43:09 app-srv-01 sudo:   deploy : 2 incorrect password attempts ; TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/cat /etc/shadow
+Dec 11 10:44:45 app-srv-01 sshd[5123]: Failed password for admin from 45.134.26.192 port 41022 ssh2
+Dec 11 10:46:52 app-srv-01 sshd[5124]: Failed password for ubuntu from 45.134.26.192 port 41023 ssh2
+Dec 11 10:48:59 app-srv-01 sshd[5125]: Failed password for deploy from 178.128.94.210 port 41024 ssh2
+Dec 11 10:50:06 app-srv-01 sshd[5126]: Failed password for root from 45.134.26.192 port 41025 ssh2
+Dec 11 10:52:13 app-srv-01 sshd[5127]: Failed password for admin from 45.134.26.192 port 41026 ssh2
+Dec 11 10:54:20 app-srv-01 sshd[5128]: Failed password for ubuntu from 178.128.94.210 port 41027 ssh2
+Dec 11 10:56:27 app-srv-01 sshd[5129]: Failed password for deploy from 45.134.26.192 port 41028 ssh2
+Dec 11 10:58:34 app-srv-01 sshd[5130]: Failed password for root from 45.134.26.192 port 41029 ssh2
+Dec 11 14:15:10 app-srv-01 sshd[5220]: Accepted publickey for ops from 10.10.2.5 port 54012 ssh2: ED25519 SHA256:pQ9rT2vW

@@ -17,6 +17,7 @@
 
   <script src="../auth.js"></script>
   <script src="../parser.js"></script>
+  <script src="../soc-engine.js"></script>
   <script src="../samples.js"></script>
   <script>
     (async function () {
@@ -91,6 +92,18 @@
       Auth.logout();
       assert(Auth.getSession() === null, 'Clears session on logout');
       localStorage.removeItem('sentinellog_lockout_v1');
+
+      // 6. SOC Automation Engine tests
+      const Soc = window.SocAutomationEngine;
+      const authIntel = Soc.analyzeThreats(authRes, { fileName: 'sample-auth.log', analyst: 'admin' });
+      assert(authIntel && authIntel.riskScore >= 70 && authIntel.detections.length >= 3, `Generates auth detections and risk score (${authIntel?.riskScore})`);
+      assert(authIntel.detections.some((d) => d.mitreId === 'T1110.001'), 'Maps SSH brute force to MITRE T1110.001');
+      const apacheIntel = Soc.analyzeThreats(apacheRes, { fileName: 'sample-apache.log', analyst: 'admin' });
+      assert(apacheIntel.detections.some((d) => d.mitreId === 'T1190'), 'Maps web exploit probes to MITRE T1190');
+      const mdReport = Soc.generateIncidentReportMarkdown(authRes, authIntel);
+      assert(mdReport.includes(authIntel.incidentId) && mdReport.includes('MITRE ATT&CK'), 'Auto-generates Markdown incident report');
+      const aiAnswer = Soc.answerAnalystQuery('Who is the top attacker?', authRes, authIntel);
+      assert(aiAnswer.includes('185.220.101.47'), 'AI Copilot answers top attacker query from telemetry');
 
       const summaryEl = document.getElementById('summary');
       summaryEl.innerHTML = `<strong class="${failed === 0 ? 'pass' : 'fail'}">${passed} passed, ${failed} failed</strong>`;

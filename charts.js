@@ -1,5 +1,5 @@
 /**
- * SentinelLog — Precision HiDPI Canvas Charts
+ * SENTINEX — Precision HiDPI Canvas Charts
  * Zero external dependencies; clean obsidian/zinc enterprise styling.
  */
 (function (global) {

@@ -627,8 +627,8 @@
             </thead>
             <tbody>
               ${intel.detections.length === 0
-                ? '<tr><td colspan="6" class="muted">No automated detections triggered.</td></tr>'
-                : intel.detections.map((d) => `
+        ? '<tr><td colspan="6" class="muted">No automated detections triggered.</td></tr>'
+        : intel.detections.map((d) => `
                   <tr>
                     <td class="mono">${escapeHtml(d.id)}</td>
                     <td><span class="sev-tag sev-${escapeHtml(d.severity)}">${escapeHtml(d.severity)}</span></td>
@@ -652,8 +652,8 @@
             </thead>
             <tbody>
               ${intel.ipProfiles.length === 0
-                ? '<tr><td colspan="7" class="muted">No hostile IPs recorded.</td></tr>'
-                : intel.ipProfiles.map((ip) => `
+        ? '<tr><td colspan="7" class="muted">No hostile IPs recorded.</td></tr>'
+        : intel.ipProfiles.map((ip) => `
                   <tr>
                     <td class="mono">${escapeHtml(ip.ip)}</td>
                     <td>${escapeHtml(ip.classification)}</td>
@@ -724,9 +724,9 @@
     const q = state.actorSearch.trim().toLowerCase();
     const filteredActors = q
       ? allAttackers.filter((r) =>
-          r.ip.toLowerCase().includes(q) ||
-          r.topTargets.some((t) => t.name.toLowerCase().includes(q))
-        )
+        r.ip.toLowerCase().includes(q) ||
+        r.topTargets.some((t) => t.name.toLowerCase().includes(q))
+      )
       : allAttackers;
 
     els.attackerCountPill.textContent = `${filteredActors.length} IPs`;
@@ -870,8 +870,8 @@
           <td>${escapeHtml(ev.eventType)}</td>
           <td>
             ${ev.ip !== '-'
-              ? `<button type="button" class="ip-link" data-ip="${escapeHtml(ev.ip)}">${escapeHtml(ev.ip)}</button>`
-              : '<span class="muted">-</span>'}
+          ? `<button type="button" class="ip-link" data-ip="${escapeHtml(ev.ip)}">${escapeHtml(ev.ip)}</button>`
+          : '<span class="muted">-</span>'}
           </td>
           <td class="mono">${escapeHtml(ev.target)}</td>
           <td class="detail-cell">
